@@ -199,6 +199,12 @@ namespace KillerPDF.Shell
                     ha.SetColor(ha.IsShape ? _drawColor : ha.Style == HighlightStyle.Fill ? _highlightColor : _lineAnnotColor);
                     touched.Add(ha.PageIndex);
                 }
+                else if (a is InkAnnotation { Highlighter: true } brush)
+                {
+                    brush.SetColor(_highlightColor);
+                    brush.StrokeWidth = _highlightWidth;
+                    touched.Add(brush.PageIndex);
+                }
                 else if (a is InkAnnotation ia)
                 {
                     ia.SetColor(_drawColor);
@@ -269,7 +275,7 @@ namespace KillerPDF.Shell
                     TextDecorations = deco, VerticalAlignment = VerticalAlignment.Center,
                     HorizontalAlignment = HorizontalAlignment.Center
                 };
-                text.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+                // No color of its own: the glyph takes the face's text color, so it turns when checked.
                 var toggle = Controls.ToolOptionsControls.IconToggle(text, active, Loc(tipKey), () => { onClick(); ShowTextSettings(); },
                     cap is null ? null : ShortcutTip(tipKey, cap));
                 System.Windows.Automation.AutomationProperties.SetAutomationId(toggle, id);
@@ -504,7 +510,6 @@ namespace KillerPDF.Shell
                 Text = char.ConvertFromUtf32(0xE751), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 12,
                 VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center
             };
-            enterGlyph.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             var enterToggle = Controls.ToolOptionsControls.IconToggle(enterGlyph,
                 Controls.PdfViewer.TextEnterMode.EnterCommits, Loc("Str_Bar_EnterSaves"),
                 // The change event redraws this bar and the shortcuts list in every window.

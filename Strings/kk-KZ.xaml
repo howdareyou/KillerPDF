@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">Таңдалған беттерді жою</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">Бетті жоғары жылжыту (қайта реттеу)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">Бетті төмен жылжыту (қайта реттеу)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">Қол құралы - бетті айналдыру үшін сүйреңіз (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">Таңдау құралы - ескертпелерді басыңыз, мәтінді таңдау үшін сүйреңіз, өңдеу үшін екі рет басыңыз (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">Мәтін құралы - мәтін қосу үшін басыңыз (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">Толтырылатын мәтін өрісі - өрістерді жасау, таңдау, жылжыту, өлшемін өзгерту немесе жою; толтыру түсін өзгерту үшін оң жақ батырмамен басыңыз (F)</sys:String>
@@ -103,6 +104,7 @@
     <sys:String x:Key="Str_KS_Title">Пернелер тіркесімі</sys:String>
     <sys:String x:Key="Str_KS_FormField">Толтырылатын мәтін өрісі</sys:String>
     <sys:String x:Key="Str_KS_NextShape">Келесі пішін түрі</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">Бояп белгілеу: тіктөртбұрыш немесе қылқалам</sys:String>
     <sys:String x:Key="Str_ToolSearch">Құралдарды іздеу</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Сәйкес құралдар немесе пәрмендер жоқ</sys:String>
     <sys:String x:Key="Str_KS_File">ФАЙЛ</sys:String>
@@ -384,6 +386,7 @@ Windows параметрлері - Әдепкі қолданбалар ашыл�
     <sys:String x:Key="Str_Lbl_Save">Сақтау</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">Тегістеу</sys:String>
     <sys:String x:Key="Str_Lbl_Print">Басып шығару</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">Қол</sys:String>
     <sys:String x:Key="Str_Lbl_Select">Таңдау</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">Кішірейту</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">Үлкейту</sys:String>
@@ -475,6 +478,13 @@ Windows параметрлері - Әдепкі қолданбалар ашыл�
     <sys:String x:Key="Str_Stamp_Opacity">Мөлдірлік</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">Қарсы беттерде айна бейнесі (сыртқы жиек)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">{0} бетке мөр қойылды</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">Аймақтағы мазмұнды жою</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">Осы аймақтағы мәтін, суреттер мен сызбалар беттерден жойылады, орнында жақтау қалмайды. Бұл бет нөмірлері мен су белгісі қойылмай тұрып орындалады.</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">Ені (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">Биіктігі (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">{0} бетте аймақ тазартылды</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">Аймақты тазарту мүмкін болмады: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">{0}-беттегі аймақтың астында бөлек жоюға болмайтын сканерленген сурет, градиент немесе графика бар.&#10;&#10;Бетті аймағы ақ түске тазартылған өз суретімен ауыстыруға болады. Аймақтан тыс мәтін іздеуге қолжетімді болып қалады, бірақ осы беттегі басқа ештеңені кейін өңдеу мүмкін болмайды.</sys:String>
     <sys:String x:Key="Str_TT_StampTool">Беттерге мөр (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">Беттерге мөр</sys:String>
     <sys:String x:Key="Str_Pos_BottomCenter">Төменгі ортасы</sys:String>
@@ -1160,6 +1170,9 @@ Windows параметрлері - Әдепкі қолданбалар ашыл�
     <sys:String x:Key="Str_FD_FolderTooLong">Бұл атау тым ұзын. Ең көбі 255 таңба пайдаланыңыз.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Мұнда мұндай атаумен қалта немесе файл бұрыннан бар.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Қалтаны жасау мүмкін болмады:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Сұрыптау</sys:String>
+    <sys:String x:Key="Str_FD_Location">Орны</sys:String>
+    <sys:String x:Key="Str_FD_Files">Файлдар</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">Толық көрініс</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Белгіше көрінісі</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Тізім көрінісі</sys:String>
@@ -1429,6 +1442,8 @@ KillerPDF жөндеуге әрекет жасасын ба? Жөнделген 
     <sys:String x:Key="Str_Bar_TT_ShapeBox">Қорап - тіктөртбұрыш сүйреңіз</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">Эллипс - сопақ сүйреңіз</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">Еркін пішін - нүктелерді басыңыз; жабу үшін бірінші нүктені басыңыз немесе екі рет басыңыз, Esc болдырмайды, Backspace соңғы нүктені жояды</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">Тіктөртбұрыш - мәтін үстінен сүйреп оның жолдарын белгілеңіз немесе кез келген жерге тіктөртбұрыш сызыңыз</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">Қылқалам - қолжазба, сканерленген беттер мен суреттердің үстінен еркін бояңыз</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">Пішіннің ішін толтыру</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">Жақындағы файлдар</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">Сақтау параметрлері</sys:String>
@@ -1452,8 +1467,11 @@ KillerPDF жөндеуге әрекет жасасын ба? Жөнделген 
     <sys:String x:Key="Str_Settings_Title">Қолданба параметрлері</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Іске қосу</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Әрекет</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">Құпиялылық</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">Жабу кезінде ашық қойындылар туралы сұрау</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">Бет суретке айналмас бұрын ескерту</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">Сенімді сайттарды ұмыту</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">Мына сайттардан PDF ашпас бұрын қайта сұрау: {0}</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">Бұл барлық сақталған параметрлерді, жүктелген OCR тіл бумаларын және уақытша файлдарды жояды.&#10;&#10;PDF файлдарыңызға әсер етпейді. Жалғастыру керек пе?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">Параметрлер, тіл бумалары және уақытша файлдар тазаланды.&#10;&#10;Осы сеанста әлі қолданылып жатқан файлдарды аяқтау үшін KillerPDF-ті қайта іске қосыңыз.</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - Күтпеген қате</sys:String>
@@ -2696,4 +2714,37 @@ KillerPDF жөндеуге әрекет жасасын ба? Жөнделген 
     <sys:String x:Key="Str_WhatsNew_Removed">Алынып тасталды</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Ескірген</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Жаңартудан кейін өзгерістер тізімін көрсету</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">Мәтіндік мөрлер</sys:String>
+    <sys:String x:Key="Str_TStamp_None">Сақталған мәтіндік мөр жоқ</sys:String>
+    <sys:String x:Key="Str_TStamp_New">Жаңа мөр</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">Тізімдер</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">Мөрді өңдеу</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">Мәтіндік мөр</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">Мөрдің мәтінін теріңіз. «Кірістіру» күнді, уақытты немесе тізімдеріңіздің бірін қосады, олар мөр қойылғанда толтырылады.</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">Атауы</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">Мәтін</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">Қаріп</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">Өлшемі</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">Кірістіру:</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">Күні</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">Уақыты</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">Жуан</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">Жиектеме</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">Алдын ала қарау</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">Мөр</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">Мөр тізімдері</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">Тізім мөрдің бір бөлігіне арналған нұсқаларды сақтайды, мысалы, есім немесе тексеру пікірі. Әр жолға бір мән жазып, әдепкі мәнді таңдаңыз.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">Тізім атауы</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">Әдепкі</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">Мәндер, әр жолға біреу</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">Әзірге тізім жоқ. Қосу түймесімен біреуін қосыңыз.</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">Жаңа тізім</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">Тізім</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">Тізім атауы бос болмауы, { } немесе : таңбаларын қамтымауы керек, сондай-ақ date, page, pages, label, filename, title немесе author бола алмайды.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">{0} деп аталатын тізім бұрыннан бар.</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">Қою</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">Мөрді қою үшін бетті басыңыз</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">Мөр қойылды. Жылжыту үшін сүйреңіз</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">Мәтіндік мөрлерді сақтау мүмкін болмады.</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">Сақталған мәтіндік мөрлерді оқу мүмкін болмады, сондықтан тізім бос басталады. Оқылмайтын файл {0} ретінде сақталды.</sys:String>
 </ResourceDictionary>

@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">Seçili Sayfaları Sil</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">Sayfayı Yukarı Taşı (yeniden sırala)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">Sayfayı Aşağı Taşı (yeniden sırala)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">El Aracı - sayfayı kaydırmak için sürükleyin (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">Seçim Aracı - açıklamalara tıkla, metin seçmek için sürükle, düzenlemek için çift tıkla (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">Metin Aracı - metin eklemek için tıkla (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">Doldurulabilir metin alanı - alan oluşturun, seçin, taşıyın, yeniden boyutlandırın veya silin; dolgu rengini değiştirmek için sağ tıklayın (F)</sys:String>
@@ -178,6 +179,7 @@ Sayfa, işaretli alanları karartılmış kendi görüntüsüyle değiştirilebi
     <sys:String x:Key="Str_KS_Title">Klavye Kısayolları</sys:String>
     <sys:String x:Key="Str_KS_FormField">Doldurulabilir metin alanı</sys:String>
     <sys:String x:Key="Str_KS_NextShape">Sonraki şekil türü</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">Vurgula: kutu veya fırça</sys:String>
     <sys:String x:Key="Str_ToolSearch">Araç ara</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Eşleşen araç veya komut yok</sys:String>
     <sys:String x:Key="Str_KS_File">DOSYA</sys:String>
@@ -397,6 +399,7 @@ Desteklenen bir boyuta ölçeklensin mi? Sayfaların görünümü ve oranları k
     <sys:String x:Key="Str_Lbl_Save">Kaydet</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">Düzleştir</sys:String>
     <sys:String x:Key="Str_Lbl_Print">Yazdır</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">El</sys:String>
     <sys:String x:Key="Str_Lbl_Select">Seç</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">Uzaklaştır</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">Yakınlaştır</sys:String>
@@ -476,6 +479,13 @@ Desteklenen bir boyuta ölçeklensin mi? Sayfaların görünümü ve oranları k
     <sys:String x:Key="Str_Stamp_Opacity">Saydamlık</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">Karşılıklı sayfalarda yansıt (dış kenar)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">{0} sayfa damgalandı</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">Alandaki İçeriği Kaldır</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">Bu alandaki metin, resim ve çizimler, geride kutu bırakmadan, sayfa numaraları ve filigran eklenmeden önce sayfalardan kaldırılır.</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">Genişlik (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">Yükseklik (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">{0} sayfada alan temizlendi</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">Alan temizlenemedi: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">{0}. sayfada alanın altında tek başına kaldırılamayan taranmış bir görüntü, geçiş veya çizim var.&#10;&#10;Sayfa, alanı beyaza temizlenmiş kendi görüntüsüyle değiştirilebilir. Alanın dışındaki metin aranabilir kalır, ancak bu sayfadaki başka hiçbir şey daha sonra düzenlenemez.</sys:String>
     <sys:String x:Key="Str_Pos_Custom">Özel (önizlemede sürükle)</sys:String>
     <sys:String x:Key="Str_TT_StampTool">Sayfaları Damgala (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">Sayfaları Damgala</sys:String>
@@ -1225,6 +1235,9 @@ Desteklenen bir boyuta ölçeklensin mi? Sayfaların görünümü ve oranları k
     <sys:String x:Key="Str_FD_FolderTooLong">Bu ad çok uzun. En fazla 255 karakter kullanın.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Burada bu adda bir klasör veya dosya zaten var.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Klasör oluşturulamadı:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Sırala</sys:String>
+    <sys:String x:Key="Str_FD_Location">Konum</sys:String>
+    <sys:String x:Key="Str_FD_Files">Dosyalar</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">Ayrıntı görünümü</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Simge görünümü</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Liste görünümü</sys:String>
@@ -1511,6 +1524,8 @@ Desteklenen bir boyuta ölçeklensin mi? Sayfaların görünümü ve oranları k
     <sys:String x:Key="Str_Bar_TT_ShapeBox">Kutu - bir dikdörtgen sürükleyin</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">Elips - bir oval sürükleyin</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">Serbest biçim - nokta eklemek için tıklayın; kapatmak için ilk noktaya tıklayın veya çift tıklayın, Esc iptal eder, Backspace son noktayı siler</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">Kutu - satırlarını izlemek için metnin üzerinde sürükleyin veya herhangi bir yere kutu çizin</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">Fırça - el yazısı, taramalar ve resimler üzerine serbestçe boyayın</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">Şeklin içini doldurur</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">Son kullanılan dosyalar</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">Kaydetme seçenekleri</sys:String>
@@ -1534,8 +1549,11 @@ Desteklenen bir boyuta ölçeklensin mi? Sayfaların görünümü ve oranları k
     <sys:String x:Key="Str_Settings_Title">Uygulama Ayarları</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Başlangıç</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Davranış</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">Gizlilik</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">Kapatırken açık sekmeleri sor</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">Bir sayfa resme dönüşmeden önce uyar</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">Güvenilen siteleri unut</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">Şu sitelerden PDF açmadan önce yeniden sor: {0}</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">Bu işlem kayıtlı tüm ayarları, indirilen OCR dil paketlerini ve geçici dosyaları siler.&#10;&#10;PDF dosyalarınız etkilenmez. Devam edilsin mi?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">Ayarlar, dil paketleri ve geçici dosyalar temizlendi.&#10;&#10;Bu oturumda hâlâ kullanımda olan dosyaların temizlenmesini tamamlamak için KillerPDF'i yeniden başlatın.</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - Beklenmeyen hata</sys:String>
@@ -2673,4 +2691,37 @@ Düzenleme, kaydetme ve bazı diğer özellikler doğru çalışmayabilir.</sys:
     <sys:String x:Key="Str_WhatsNew_Removed">Kaldırıldı</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Kullanımdan kalkıyor</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Güncellemelerden sonra değişiklikleri göster</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">Metin damgaları</sys:String>
+    <sys:String x:Key="Str_TStamp_None">Kayıtlı metin damgası yok</sys:String>
+    <sys:String x:Key="Str_TStamp_New">Yeni damga</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">Listeler</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">Damgayı düzenle</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">Metin damgası</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">Damganın metnini yazın. Ekle ile tarih, saat veya listelerinizden biri eklenir ve damga yerleştirildiğinde doldurulur.</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">Ad</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">Metin</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">Yazı tipi</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">Boyut</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">Ekle:</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">Tarih</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">Saat</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">Kalın</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">Çerçeve</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">Önizleme</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">Damga</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">Damga listeleri</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">Bir liste, damganın bir bölümü için seçenekleri tutar; örneğin bir ad ya da bir inceleme yorumu. Her satıra bir değer yazın ve varsayılanı seçin.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">Liste adı</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">Varsayılan</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">Değerler, her satıra bir tane</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">Henüz liste yok. Artı düğmesiyle bir tane ekleyin.</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">Yeni liste</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">Liste</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">Liste adı boş olamaz, { } veya : içeremez ve date, page, pages, label, filename, title ya da author olamaz.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">{0} adında bir liste zaten var.</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">Yerleştir</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">Damgayı yerleştirmek için sayfaya tıklayın</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">Damga yerleştirildi. Taşımak için sürükleyin</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">Metin damgalarınız kaydedilemedi.</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">Kayıtlı metin damgalarınız okunamadı, bu yüzden liste boş başlıyor. Okunamayan dosya {0} olarak saklandı.</sys:String>
 </ResourceDictionary>

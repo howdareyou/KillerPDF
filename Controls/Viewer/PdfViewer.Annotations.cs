@@ -257,6 +257,16 @@ namespace KillerPDF.Controls
                             _activeCanvas.Children.Add(rect);
                         }
                         break;
+                    case InkAnnotation ia when ia.Points.Count >= 2 && PdfBurn.IsHighlighterStroke(ia):
+                    {
+                        // A Brush stroke (#514) multiplies like a highlight box: the mark is the stroke's outline.
+                        var strokeArea = PdfBurn.HighlighterStrokeGeometry(ia);
+                        var strokeBounds = strokeArea.Bounds;
+                        if (strokeBounds.IsEmpty || !IsFinitePositive(strokeBounds.Width) || !IsFinitePositive(strokeBounds.Height)) continue;
+                        _activeCanvas.Children.Add(HighlighterLook.Build(_activeCanvas, strokeBounds, strokeArea,
+                            ia.GetColor(), markDark ??= HighlighterDarkLook(pageIndex)));
+                        break;
+                    }
                     case InkAnnotation ia:
                         if (ia.Points.Count < 2) continue;
                         if (ia.HasFill)
@@ -1275,6 +1285,7 @@ namespace KillerPDF.Controls
 
         internal void Canvas_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
+            if (_currentTool == EditTool.Pan) return;
             if (_doc is null)
             {
                 FollowNativeLinkAtPointer(sender, e);
@@ -1679,6 +1690,27 @@ namespace KillerPDF.Controls
                 case EditTool.Strikethrough:
                 case EditTool.Underline:
                     ClearSelection();
+                    if (_currentTool == EditTool.Highlight && _highlightBrush && !_highlightErase)
+                    {
+                        // Brush (#514): a freehand highlighter stroke over anything, text, handwriting or pictures.
+                        _isDrawing = true;
+                        _activeInk = new InkAnnotation { PageIndex = pageIdx, Highlighter = true, StrokeWidth = _highlightWidth };
+                        _activeInk.SetColor(_highlightColor);
+                        _activeInk.Points.Add(pos);
+                        var brushLine = new Polyline
+                        {
+                            Stroke = new SolidColorBrush(_highlightColor),
+                            StrokeThickness = _highlightWidth,
+                            StrokeLineJoin = PenLineJoin.Round,
+                            StrokeStartLineCap = PenLineCap.Round,
+                            StrokeEndLineCap = PenLineCap.Round
+                        };
+                        brushLine.Points.Add(pos);
+                        _activeCanvas.Children.Add(brushLine);
+                        _activePreview = brushLine;
+                        _activeCanvas.CaptureMouse();
+                        break;
+                    }
                     // #127 Phase 2: on text these tools FLOW along the character runs exactly like
                     // text selection; the release turns the selected lines into per-line annotations.
                     // Off text, Highlight drags the box below like a highlighter on paper, so scans and
@@ -1780,7 +1812,8 @@ namespace KillerPDF.Controls
                     break;
 
                 case EditTool.Signature:
-                    if (_pendingSignature is not null)
+                    if (PlaceTextStamp(pos, pageIdx)) e.Handled = true;
+                    else if (_pendingSignature is not null)
                     {
                         PlaceSignature(pos, pageIdx);
                         e.Handled = true;
@@ -1906,7 +1939,8 @@ namespace KillerPDF.Controls
             // #221: the Select tool has two behaviors, flowing selection on text and a marquee on
             // empty page. Reflect the behavior under the pointer instead of leaving an arrow over
             // selectable text. Link hover below deliberately takes precedence with a hand.
-            if ((_currentTool == EditTool.Select || TextMarkupToolPolicy.FollowsText(_currentTool))
+            if (!_isPanning && !_spaceHeld
+                && (_currentTool == EditTool.Select || TextMarkupToolPolicy.FollowsText(_currentTool))
                 && sender is Canvas textHoverCanvas && textHoverCanvas.Tag is int textPage)
                 textHoverCanvas.Cursor = SelectableTextCursor(textPage, e.GetPosition(textHoverCanvas));
 
@@ -1925,7 +1959,8 @@ namespace KillerPDF.Controls
             // Tiled views: hand cursor + the link's target in the status bar while hovering (links have no
             // clickable overlay here - see Canvas_MouseLeftButtonDown - so hover is resolved by hit-testing
             // the stored rects, same 20px pad as the click).
-            if (_currentTool == EditTool.Select && _viewMode != ViewMode.Single && sender is Canvas linkHoverCv)
+            if (!_isPanning && !_spaceHeld
+                && _currentTool == EditTool.Select && _viewMode != ViewMode.Single && sender is Canvas linkHoverCv)
             {
                 int hpage = linkHoverCv.Tag is int htp ? htp : -1;
                 var hpos = e.GetPosition(linkHoverCv);
@@ -2250,6 +2285,11 @@ namespace KillerPDF.Controls
                 case EditTool.Draw when _activePreview is Polyline poly && _activeInk is not null:
                     _activeInk.Points.Add(pos);
                     poly.Points.Add(pos);
+                    break;
+
+                case EditTool.Highlight when _activePreview is Polyline brushLine && _activeInk is not null:
+                    _activeInk.Points.Add(pos);
+                    brushLine.Points.Add(pos);
                     break;
 
                 case EditTool.Line when _activePreview is Polyline lp && _activeInk is not null && _activeInk.Points.Count >= 2:
@@ -2610,6 +2650,20 @@ namespace KillerPDF.Controls
                 case EditTool.Shape when _activePreview is Shape:
                     // #127 Phase 3: rectangle/ellipse drag commit - see Shapes.cs.
                     CommitShapeDrag(pageIdx);
+                    break;
+
+                case EditTool.Highlight when _activeInk is not null:
+                    // Brush (#514): commit the stroke; a click without a drag leaves a dot, as the pen does.
+                    if (_activeInk.Points.Count == 1)
+                    {
+                        var brushDot = _activeInk.Points[0];
+                        _activeInk.Points.Add(new Point(brushDot.X + 0.25 <= releaseCanvas.ActualWidth
+                            ? brushDot.X + 0.25 : brushDot.X - 0.25, brushDot.Y));
+                    }
+                    AddAnnotation(_activeInk);
+                    _activeCanvas?.Children.Remove(_activePreview);
+                    RenderAllAnnotations(pageIdx);
+                    _activeInk = null;
                     break;
 
                 case EditTool.Draw when _activeInk is not null:
@@ -3110,6 +3164,9 @@ namespace KillerPDF.Controls
                 AnnotSnapshot: CaptureAllAnnotationState(),
                 PageRotations: new Dictionary<int, int>(_pageRotations),
                 RedactionSnapshot: CaptureRedactionMarksExt(),
+                // The Stamp window clears page content and changes the stamps in one Apply (#541), so
+                // one Ctrl+Z brings both back. Every other edit leaves the stamps as they were.
+                StampSnapshot: _docStampSpec?.Clone(),
                 FormSnapshot: SnapshotFormValuesForPrint());
 
         private PageAnnotation? CloneHistoryAnnotation(PageAnnotation annotation)
@@ -3344,6 +3401,8 @@ namespace KillerPDF.Controls
                     foreach (var pair in entry.PageRotations)
                         _pageRotations[pair.Key] = pair.Value;
                 RestoreRedactionMarksExt(entry.RedactionSnapshot ?? new([]));
+                _docStampSpec = entry.StampSnapshot?.Clone();
+                RebuildStampInstancesExt();
                 if (entry.FormSnapshot is { } forms)
                 {
                     _formTextValues = new(forms.TextValues);

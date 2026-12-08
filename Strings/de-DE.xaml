@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">Ausgewählte Seiten löschen</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">Seite nach oben verschieben (Reihenfolge ändern)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">Seite nach unten verschieben (Reihenfolge ändern)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">Hand-Werkzeug - ziehen, um die Seite zu verschieben (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">Auswahlwerkzeug - Anmerkungen anklicken, Text markieren, doppelklicken zum Bearbeiten (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">Textwerkzeug - klicken, um Text hinzuzufügen (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">Ausfüllbares Textfeld - Felder erstellen, auswählen, verschieben, skalieren oder löschen; Rechtsklick ändert die Füllfarbe (F)</sys:String>
@@ -178,6 +179,7 @@ Die Seite kann durch ein Bild ihrer selbst ersetzt werden, in dem die markierten
     <sys:String x:Key="Str_KS_Title">Tastenkürzel</sys:String>
     <sys:String x:Key="Str_KS_FormField">Ausfüllbares Textfeld</sys:String>
     <sys:String x:Key="Str_KS_NextShape">Nächste Formart</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">Hervorheben: Rechteck oder Pinsel</sys:String>
     <sys:String x:Key="Str_ToolSearch">Werkzeuge suchen</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Keine passenden Werkzeuge oder Befehle</sys:String>
     <sys:String x:Key="Str_KS_File">DATEI</sys:String>
@@ -397,6 +399,7 @@ Auf eine unterstützte Größe skalieren? Aussehen und Proportionen der Seiten b
     <sys:String x:Key="Str_Lbl_Save">Speichern</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">Reduzieren</sys:String>
     <sys:String x:Key="Str_Lbl_Print">Drucken</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">Hand</sys:String>
     <sys:String x:Key="Str_Lbl_Select">Auswählen</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">Verkleinern</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">Vergrößern</sys:String>
@@ -476,6 +479,13 @@ Auf eine unterstützte Größe skalieren? Aussehen und Proportionen der Seiten b
     <sys:String x:Key="Str_Stamp_Opacity">Deckkraft</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">Auf gegenüberliegenden Seiten spiegeln (Außenrand)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">{0} Seite(n) gestempelt</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">Inhalt im Bereich entfernen</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">Text, Bilder und Zeichnungen in diesem Bereich werden von den Seiten entfernt, ohne einen Kasten zu hinterlassen, bevor Seitenzahlen und Wasserzeichen hinzukommen.</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">Breite (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">Höhe (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">Bereich auf {0} Seite(n) geleert</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">Der Bereich konnte nicht geleert werden: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">Seite {0} enthält unter dem Bereich ein gescanntes Bild, einen Verlauf oder eine Grafik, die sich nicht einzeln entfernen lassen.&#10;&#10;Die Seite kann durch ein Bild ihrer selbst ersetzt werden, in dem der Bereich weiß ist. Text außerhalb des Bereichs bleibt durchsuchbar, aber sonst lässt sich auf dieser Seite danach nichts mehr bearbeiten.</sys:String>
     <sys:String x:Key="Str_Pos_Custom">Benutzerdefiniert (in der Vorschau ziehen)</sys:String>
     <sys:String x:Key="Str_TT_StampTool">Seiten stempeln (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">Seiten stempeln</sys:String>
@@ -1231,6 +1241,9 @@ Auf eine unterstützte Größe skalieren? Aussehen und Proportionen der Seiten b
     <sys:String x:Key="Str_FD_FolderTooLong">Dieser Name ist zu lang. Verwenden Sie höchstens 255 Zeichen.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Hier gibt es bereits einen Ordner oder eine Datei mit diesem Namen.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Der Ordner konnte nicht erstellt werden:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Sortieren</sys:String>
+    <sys:String x:Key="Str_FD_Location">Speicherort</sys:String>
+    <sys:String x:Key="Str_FD_Files">Dateien</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">Detailansicht</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Symbolansicht</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Listenansicht</sys:String>
@@ -1520,6 +1533,8 @@ Auf eine unterstützte Größe skalieren? Aussehen und Proportionen der Seiten b
     <sys:String x:Key="Str_Bar_TT_ShapeBox">Rechteck - ziehen Sie ein Rechteck auf</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">Ellipse - ziehen Sie ein Oval auf</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">Freiform - Punkte anklicken; Klick auf den ersten Punkt oder Doppelklick schließt, Esc zum Abbrechen, Rücktaste entfernt den letzten Punkt</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">Rechteck - über Text ziehen markiert seine Zeilen, sonst wird ein Rechteck aufgezogen</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">Pinsel - freihand über Handschrift, Scans und Bilder malen</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">Füllt das Innere der Form</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">Zuletzt verwendete Dateien</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">Speicheroptionen</sys:String>
@@ -1543,8 +1558,11 @@ Auf eine unterstützte Größe skalieren? Aussehen und Proportionen der Seiten b
     <sys:String x:Key="Str_Settings_Title">App-Einstellungen</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Verhalten</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">Datenschutz</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">Beim Schließen nach offenen Tabs fragen</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">Warnen, bevor eine Seite zum Bild wird</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">Vertrauenswürdige Websites vergessen</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">Vor dem Öffnen von PDFs wieder fragen: {0}</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">Dies löscht alle gespeicherten Einstellungen, heruntergeladenen OCR-Sprachpakete und temporären Dateien.&#10;&#10;Ihre PDF-Dateien sind nicht betroffen. Fortfahren?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">Einstellungen, Sprachpakete und temporäre Dateien wurden gelöscht.&#10;&#10;Starten Sie KillerPDF neu, um Dateien zu entfernen, die in dieser Sitzung noch verwendet werden.</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - Unerwarteter Fehler</sys:String>
@@ -2682,4 +2700,37 @@ Bearbeiten, Speichern und einige andere Funktionen funktionieren möglicherweise
     <sys:String x:Key="Str_WhatsNew_Removed">Entfernt</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Veraltet</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Änderungen nach Updates anzeigen</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">Textstempel</sys:String>
+    <sys:String x:Key="Str_TStamp_None">Keine gespeicherten Textstempel</sys:String>
+    <sys:String x:Key="Str_TStamp_New">Neuer Stempel</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">Listen</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">Stempel bearbeiten</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">Textstempel</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">Geben Sie den Text des Stempels ein. Über „Einfügen“ kommen Datum, Uhrzeit oder eine Ihrer Listen hinzu, die beim Platzieren ausgefüllt werden.</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">Name</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">Text</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">Schriftart</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">Größe</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">Einfügen:</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">Datum</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">Uhrzeit</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">Fett</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">Rahmen</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">Vorschau</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">Stempel</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">Stempellisten</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">Eine Liste enthält die Auswahl für einen Teil des Stempels, etwa einen Namen oder einen Prüfvermerk. Tragen Sie einen Wert pro Zeile ein und wählen Sie den Standardwert.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">Listenname</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">Standardwert</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">Werte, einer pro Zeile</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">Noch keine Listen. Fügen Sie mit der Plus-Schaltfläche eine hinzu.</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">Neue Liste</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">Liste</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">Ein Listenname darf nicht leer sein, kein { } oder : enthalten und nicht date, page, pages, label, filename, title oder author lauten.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">Es gibt bereits eine Liste namens {0}.</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">Platzieren</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">Klicken Sie auf die Seite, um den Stempel zu platzieren</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">Stempel platziert. Zum Verschieben ziehen</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">Ihre Textstempel konnten nicht gespeichert werden.</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">Ihre gespeicherten Textstempel konnten nicht gelesen werden, daher beginnt die Liste leer. Die unlesbare Datei wurde als {0} aufbewahrt.</sys:String>
 </ResourceDictionary>

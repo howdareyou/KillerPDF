@@ -234,10 +234,12 @@ namespace KillerPDF
             B("%ctrl%+%shift%+P",     "Str_Protect_Name",   "File", Cap("CtrlShift:P")),
 
             B("V",               "Str_Lbl_Select",    "Tools", Cap("V")),
+            B("P",               "Str_Lbl_Hand",      "Tools", Cap("P")),
             // One letter per tool. Tools used to take the number row by toolbar position as well,
             // which renumbered every time a tool was added and could not reach past the tenth.
             B("T",               "Str_Lbl_Text",      "Tools", Cap("T")),
             B("H",               "Str_Lbl_Highlight", "Tools", Cap("H")),
+            B("%shift%+H",       "Str_KS_HighlightKind", "Tools", Cap("Shift:H")),
             B("L (%or% U)",      "Str_Lbl_Line",      "Tools", Cap("L"), Cap("U")),
             B("O",               "Str_Lbl_Shape",     "Tools", Cap("O")),
             B("%shift%+O",       "Str_KS_NextShape",  "Tools", Cap("Shift:O")),
@@ -308,8 +310,8 @@ namespace KillerPDF
               Cap("CtrlAltShift:Up", "Str_Sidebar_Top"), Cap("CtrlAltShift:Down", "Str_Sidebar_Bottom")),
             B("%ctrl%+%tab%",  "Str_KS_NextTab",     "Nav", Cap("Ctrl:Tab")),
             B("%ctrl%+%shift%+%tab%", "Str_KS_PrevTab", "Nav", Cap("CtrlShift:Tab")),
-            B("%alt%+%shift%+Up", "Str_Layout_TabsTop", "View", Cap("AltShift:Up")),
-            B("%alt%+%shift%+Down", "Str_Layout_TabsBottom", "View", Cap("AltShift:Down")),
+            B("%alt%+%shift%+↑", "Str_Layout_TabsTop", "View", Cap("AltShift:Up")),
+            B("%alt%+%shift%+↓", "Str_Layout_TabsBottom", "View", Cap("AltShift:Down")),
             B("%ctrl%+%shift%+N", "Str_Ctx_MoveToNewWindow", "Nav", Cap("CtrlShift:N")),
             B("%ctrl%+%shift%+T", "Str_Ctx_ReopenClosedTab", "Nav", Cap("CtrlShift:T")),
 

@@ -26,6 +26,7 @@
     <sys:String x:Key="Str_TT_DeletePages">刪除選取的頁面</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">向上移動頁面（重新排序）</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">向下移動頁面（重新排序）</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">手形工具 - 拖曳以捲動頁面 (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">選取工具 - 點選注釋、拖曳選取文字、雙擊編輯 (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">文字工具 - 點選以新增文字 (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">可填寫文字欄位 - 建立、選取、移動、調整大小或刪除欄位；按右鍵可變更填滿色彩 (F)</sys:String>
@@ -180,6 +181,7 @@
     <sys:String x:Key="Str_KS_Title">鍵盤快速鍵</sys:String>
     <sys:String x:Key="Str_KS_FormField">可填寫文字欄位</sys:String>
     <sys:String x:Key="Str_KS_NextShape">下一個形狀類型</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">螢光標記：方框或筆刷</sys:String>
     <sys:String x:Key="Str_ToolSearch">搜尋工具</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">沒有符合的工具或命令</sys:String>
     <sys:String x:Key="Str_KS_File">檔案</sys:String>
@@ -399,6 +401,7 @@ KillerPDF 不會建立兩個已安裝的複本。</sys:String>
     <sys:String x:Key="Str_Lbl_Save">儲存</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">平面化</sys:String>
     <sys:String x:Key="Str_Lbl_Print">列印</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">手形</sys:String>
     <sys:String x:Key="Str_Lbl_Select">選取</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">縮小</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">放大</sys:String>
@@ -478,6 +481,13 @@ KillerPDF 不會建立兩個已安裝的複本。</sys:String>
     <sys:String x:Key="Str_Stamp_Opacity">不透明度</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">在對開頁上鏡射（外側邊緣）</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">已蓋章 {0} 頁</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">移除區域內容</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">此區域中的文字、圖片和繪圖會從頁面中移除，不留下任何方框，然後再加上頁碼和浮水印。</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">寬度 (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">高度 (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">已清除 {0} 頁上的區域</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">無法清除區域：{0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">第 {0} 頁的區域下有無法單獨刪除的掃描影像、漸層或圖形。&#10;&#10;可以將該頁替換為其本身的影像，並將該區域清為白色。區域外的文字仍可搜尋，但該頁上的其他內容之後將無法編輯。</sys:String>
     <sys:String x:Key="Str_Pos_Custom">自訂（在預覽上拖曳）</sys:String>
     <sys:String x:Key="Str_TT_StampTool">蓋章頁面 (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">蓋章頁面</sys:String>
@@ -1227,6 +1237,9 @@ KillerPDF 不會建立兩個已安裝的複本。</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">該名稱太長。請使用不超過 255 個字元的名稱。</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">此處已有同名的資料夾或檔案。</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">無法建立資料夾：</sys:String>
+    <sys:String x:Key="Str_FD_Sort">排序</sys:String>
+    <sys:String x:Key="Str_FD_Location">位置</sys:String>
+    <sys:String x:Key="Str_FD_Files">檔案</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">詳細資料檢視</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">圖示檢視</sys:String>
     <sys:String x:Key="Str_TT_ViewList">清單檢視</sys:String>
@@ -1513,6 +1526,8 @@ KillerPDF 不會建立兩個已安裝的複本。</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeBox">方框 - 拖曳繪製矩形</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">橢圓 - 拖曳繪製橢圓</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">自由形狀 - 按一下新增點；按一下第一個點或按兩下閉合，Esc 取消，Backspace 刪除最後一個點</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">方框 - 在文字上拖曳可沿行醒目提示，在其他位置拖曳可繪製方框</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">筆刷 - 在手寫、掃描和圖片上徒手塗抹</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">填滿形狀內部</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">最近的檔案</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">儲存選項</sys:String>
@@ -1536,8 +1551,11 @@ KillerPDF 不會建立兩個已安裝的複本。</sys:String>
     <sys:String x:Key="Str_Settings_Title">應用程式設定</sys:String>
     <sys:String x:Key="Str_Settings_Startup">啟動</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">行為</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">隱私</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">關閉時詢問開啟的分頁</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">頁面變成圖片前發出警告</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">忘記受信任的網站</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">開啟來自 {0} 的 PDF 前再次詢問</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">這會刪除所有已儲存的設定、已下載的 OCR 語言包和暫存檔案。&#10;&#10;您的 PDF 檔案不受影響。要繼續嗎?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">設定、語言包和暫存檔案已清除。&#10;&#10;請重新啟動 KillerPDF，以完成清除本次工作階段中仍在使用的檔案。</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - 未預期的錯誤</sys:String>
@@ -2675,4 +2693,37 @@ KillerPDF 不會建立兩個已安裝的複本。</sys:String>
     <sys:String x:Key="Str_WhatsNew_Removed">移除</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">淘汰</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">更新後顯示更新記錄</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">文字印章</sys:String>
+    <sys:String x:Key="Str_TStamp_None">沒有已儲存的文字印章</sys:String>
+    <sys:String x:Key="Str_TStamp_New">新增印章</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">清單</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">編輯印章</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">文字印章</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">輸入印章的文字。透過「插入」可加入日期、時間或您的某個清單，放置印章時會自動填入。</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">名稱</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">文字</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">字型</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">大小</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">插入：</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">日期</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">時間</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">粗體</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">外框</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">預覽</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">印章</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">印章清單</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">清單保存印章中某一部分的選項，例如姓名或審核意見。每行輸入一個值，並選擇預設值。</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">清單名稱</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">預設值</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">值（每行一個）</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">尚無清單。請用加號按鈕新增。</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">新增清單</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">清單</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">清單名稱不可空白，不可包含 { } 或 :，也不可為 date、page、pages、label、filename、title 或 author。</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">已有名為「{0}」的清單。</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">放置</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">按一下頁面以放置印章</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">已放置印章，拖曳即可移動</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">無法儲存您的文字印章。</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">無法讀取已儲存的文字印章，因此清單將從空白開始。無法讀取的檔案已保留為 {0}。</sys:String>
 </ResourceDictionary>

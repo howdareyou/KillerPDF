@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">選択ページを削除</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">ページを上に移動 (並べ替え)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">ページを下に移動 (並べ替え)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">手のひらツール - ドラッグしてページをスクロール (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">選択ツール - 注釈をクリック、テキストをドラッグして選択、ダブルクリックで編集 (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">テキストツール - クリックしてテキストを追加 (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">入力可能なテキストフィールド。フィールドの作成、選択、移動、サイズ変更、削除。右クリックで塗りつぶしの色を変更 (F)</sys:String>
@@ -182,6 +183,7 @@
     <sys:String x:Key="Str_KS_Title">キーボードショートカット</sys:String>
     <sys:String x:Key="Str_KS_FormField">入力可能なテキストフィールド</sys:String>
     <sys:String x:Key="Str_KS_NextShape">次の図形の種類</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">ハイライト: ボックスまたはブラシ</sys:String>
     <sys:String x:Key="Str_ToolSearch">ツールを検索</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">一致するツールやコマンドはありません</sys:String>
     <sys:String x:Key="Str_KS_File">ファイル</sys:String>
@@ -464,6 +466,7 @@ Windows の設定 - 既定のアプリ を開きます。</sys:String>
     <sys:String x:Key="Str_Lbl_Save">保存</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">統合</sys:String>
     <sys:String x:Key="Str_Lbl_Print">印刷</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">手のひら</sys:String>
     <sys:String x:Key="Str_Lbl_Select">選択</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">ズームアウト</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">ズームイン</sys:String>
@@ -556,6 +559,13 @@ Windows の設定 - 既定のアプリ を開きます。</sys:String>
     <sys:String x:Key="Str_Stamp_Opacity">不透明度</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">見開きページでミラー (外側)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">{0} ページにスタンプを適用しました</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">範囲の内容を削除</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">この範囲のテキスト、画像、図形はページから削除され、枠は残りません。ページ番号と透かしはその後に追加されます。</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">幅 (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">高さ (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">{0} ページの範囲を消去しました</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">範囲を消去できませんでした: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">{0} ページの範囲の下に、単独では削除できないスキャン画像、グラデーション、またはアートワークがあります。&#10;&#10;このページを、範囲を白く消去したページ自身の画像に置き換えることができます。範囲外のテキストは検索できるままですが、そのページのそれ以外の部分は以後編集できなくなります。</sys:String>
     <sys:String x:Key="Str_TT_StampTool">ページにスタンプ (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">ページにスタンプ</sys:String>
     <sys:String x:Key="Str_Pos_BottomCenter">下部中央</sys:String>
@@ -1265,6 +1275,9 @@ Windows の設定 - 既定のアプリ を開きます。</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">名前が長すぎます。255 文字以内にしてください。</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">同じ名前のフォルダーまたはファイルが既にあります。</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">フォルダーを作成できませんでした:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">並べ替え</sys:String>
+    <sys:String x:Key="Str_FD_Location">場所</sys:String>
+    <sys:String x:Key="Str_FD_Files">ファイル</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">詳細表示</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">アイコン表示</sys:String>
     <sys:String x:Key="Str_TT_ViewList">一覧表示</sys:String>
@@ -1530,6 +1543,8 @@ Windows の設定 - 既定のアプリ を開きます。</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeBox">ボックス - ドラッグで長方形を描きます</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">楕円 - ドラッグで楕円を描きます</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">フリーフォーム - クリックで点を追加。最初の点をクリックまたはダブルクリックで閉じる、Esc でキャンセル、Backspace で最後の点を削除</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">ボックス - テキスト上をドラッグすると行に沿って強調し、それ以外では四角形を描きます</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">ブラシ - 手書き文字、スキャン、画像の上をフリーハンドで塗ります</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">図形の内側を塗りつぶします</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">最近使ったファイル</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">保存オプション</sys:String>
@@ -1553,8 +1568,11 @@ Windows の設定 - 既定のアプリ を開きます。</sys:String>
     <sys:String x:Key="Str_Settings_Title">アプリの設定</sys:String>
     <sys:String x:Key="Str_Settings_Startup">スタートアップ</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">動作</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">プライバシー</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">閉じるときに開いているタブについて確認する</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">ページが画像に変換される前に警告する</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">信頼済みサイトを解除</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">{0} の PDF を開く前に再度確認する</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">保存されたすべての設定、ダウンロード済みの OCR 言語パック、一時ファイルを削除します。&#10;&#10;PDF ファイルには影響しません。続行しますか？</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">設定、言語パック、一時ファイルを消去しました。&#10;&#10;このセッションで使用中のファイルの消去を完了するには、KillerPDF を再起動してください。</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - 予期しないエラー</sys:String>
@@ -2693,4 +2711,37 @@ KillerPDF で修復を試みますか？修復済みコピーが作成されま�
     <sys:String x:Key="Str_WhatsNew_Removed">削除</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">非推奨</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">更新後に変更履歴を表示する</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">テキストスタンプ</sys:String>
+    <sys:String x:Key="Str_TStamp_None">保存されたテキストスタンプはありません</sys:String>
+    <sys:String x:Key="Str_TStamp_New">新しいスタンプ</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">リスト</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">スタンプを編集</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">テキストスタンプ</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">スタンプの文字を入力します。「挿入」から日付、時刻、作成したリストを追加でき、スタンプを配置したときに値が入ります。</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">名前</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">文字</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">フォント</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">サイズ</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">挿入:</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">日付</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">時刻</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">太字</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">枠</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">プレビュー</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">スタンプ</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">スタンプのリスト</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">リストには、名前や確認コメントなど、スタンプの一部に入る候補をまとめます。1 行に 1 つずつ値を入力し、既定値を選んでください。</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">リスト名</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">既定値</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">値（1 行に 1 つ）</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">リストはまだありません。＋ボタンで追加してください。</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">新しいリスト</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">リスト</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">リスト名は空にできません。{ } と : は使えず、date、page、pages、label、filename、title、author も使えません。</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">「{0}」という名前のリストは既にあります。</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">配置</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">スタンプを配置するページ上の場所をクリックしてください</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">スタンプを配置しました。ドラッグで位置を変更できます</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">テキストスタンプを保存できませんでした。</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">保存済みのテキストスタンプを読み込めなかったため、一覧は空の状態で始まります。読み込めなかったファイルは {0} として保存されています。</sys:String>
 </ResourceDictionary>

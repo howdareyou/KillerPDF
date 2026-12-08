@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">선택한 페이지 삭제</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">페이지 위로 이동 (순서 변경)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">페이지 아래로 이동 (순서 변경)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">손 도구: 끌어서 페이지 스크롤 (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">선택 도구: 주석 클릭, 끌어서 텍스트 선택, 두 번 클릭하여 편집 (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">텍스트 도구: 클릭하여 텍스트 추가 (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">입력 가능한 텍스트 필드: 필드 만들기, 선택, 이동, 크기 조정 또는 삭제, 오른쪽 클릭으로 채우기 색 변경 (F)</sys:String>
@@ -183,6 +184,7 @@
     <sys:String x:Key="Str_KS_Title">바로 가기 키</sys:String>
     <sys:String x:Key="Str_KS_FormField">입력 가능한 텍스트 필드</sys:String>
     <sys:String x:Key="Str_KS_NextShape">다음 도형 유형</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">강조 표시: 상자 또는 브러시</sys:String>
     <sys:String x:Key="Str_ToolSearch">도구 검색</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">일치하는 도구나 명령이 없습니다</sys:String>
     <sys:String x:Key="Str_KS_File">파일</sys:String>
@@ -465,6 +467,7 @@ Windows 설정의 기본 앱이 열립니다.</sys:String>
     <sys:String x:Key="Str_Lbl_Save">저장</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">평면화</sys:String>
     <sys:String x:Key="Str_Lbl_Print">인쇄</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">손</sys:String>
     <sys:String x:Key="Str_Lbl_Select">선택</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">축소</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">확대</sys:String>
@@ -557,6 +560,13 @@ Windows 설정의 기본 앱이 열립니다.</sys:String>
     <sys:String x:Key="Str_Stamp_Opacity">불투명도</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">마주 보는 페이지에 대칭 배치(바깥쪽 가장자리)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">페이지 {0}개에 스탬프를 적용했습니다</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">영역 내용 제거</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">이 영역의 텍스트, 그림, 그리기는 상자를 남기지 않고 페이지에서 제거되며, 그다음에 페이지 번호와 워터마크가 추가됩니다.</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">너비 (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">높이 (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">페이지 {0}개에서 영역을 지웠습니다</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">영역을 지울 수 없습니다: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">{0} 페이지의 영역 아래에 따로 제거할 수 없는 스캔 이미지, 그라데이션 또는 아트워크가 있습니다.&#10;&#10;영역을 흰색으로 지운 페이지 이미지로 해당 페이지를 바꿀 수 있습니다. 영역 밖의 텍스트는 계속 검색할 수 있지만, 이후 해당 페이지의 다른 내용은 편집할 수 없습니다.</sys:String>
     <sys:String x:Key="Str_TT_StampTool">페이지 스탬프 (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">페이지 스탬프</sys:String>
     <sys:String x:Key="Str_Pos_BottomCenter">아래쪽 가운데</sys:String>
@@ -1266,6 +1276,9 @@ Windows 설정의 기본 앱이 열립니다.</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">이름이 너무 깁니다. 255자 이하로 입력하세요.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">이 위치에 같은 이름의 폴더나 파일이 이미 있습니다.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">폴더를 만들 수 없습니다:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">정렬</sys:String>
+    <sys:String x:Key="Str_FD_Location">위치</sys:String>
+    <sys:String x:Key="Str_FD_Files">파일</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">자세히 보기</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">아이콘 보기</sys:String>
     <sys:String x:Key="Str_TT_ViewList">목록 보기</sys:String>
@@ -1539,6 +1552,8 @@ Windows 설정의 기본 앱이 열립니다.</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeBox">상자: 끌어서 사각형 그리기</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">타원: 끌어서 타원 그리기</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">자유형: 점을 클릭합니다. 첫 번째 점을 클릭하거나 두 번 클릭하면 닫히고, Esc는 취소, Backspace는 마지막 점을 제거합니다</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">상자: 텍스트 위로 끌면 줄을 따라 강조하고, 다른 곳에서는 상자를 그립니다</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">브러시: 손글씨, 스캔, 그림 위에 자유롭게 칠합니다</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">도형 내부 채우기</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">최근 파일</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">저장 옵션</sys:String>
@@ -1563,8 +1578,11 @@ Windows 설정의 기본 앱이 열립니다.</sys:String>
     <sys:String x:Key="Str_Settings_Title">앱 설정</sys:String>
     <sys:String x:Key="Str_Settings_Startup">시작</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">동작</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">개인 정보</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">닫을 때 열린 탭에 대해 묻기</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">페이지가 그림으로 바뀌기 전에 경고</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">신뢰하는 사이트 잊기</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">{0}의 PDF를 열기 전에 다시 묻기</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">저장된 모든 설정, 다운로드한 OCR 언어 팩 및 임시 파일이 삭제됩니다.&#10;&#10;PDF 파일은 영향을 받지 않습니다. 계속하시겠습니까?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">설정, 언어 팩 및 임시 파일을 지웠습니다.&#10;&#10;이 세션에서 아직 사용 중인 파일까지 지우려면 KillerPDF를 다시 시작하세요.</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - 예기치 않은 오류</sys:String>
@@ -2686,4 +2704,37 @@ Windows 설정의 기본 앱이 열립니다.</sys:String>
     <sys:String x:Key="Str_WhatsNew_Removed">제거됨</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">사용 중단</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">업데이트 후 변경 내용 표시</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">텍스트 스탬프</sys:String>
+    <sys:String x:Key="Str_TStamp_None">저장된 텍스트 스탬프 없음</sys:String>
+    <sys:String x:Key="Str_TStamp_New">새 스탬프</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">목록</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">스탬프 편집</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">텍스트 스탬프</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">스탬프 문구를 입력하세요. 삽입으로 날짜, 시간 또는 만든 목록을 추가할 수 있으며, 스탬프를 배치할 때 값이 채워집니다.</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">이름</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">문구</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">글꼴</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">크기</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">삽입:</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">날짜</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">시간</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">굵게</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">테두리</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">미리 보기</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">스탬프</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">스탬프 목록</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">목록에는 이름이나 검토 의견처럼 스탬프의 한 부분에 들어갈 선택지를 담습니다. 한 줄에 값을 하나씩 입력하고 기본값을 고르세요.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">목록 이름</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">기본값</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">값(한 줄에 하나)</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">아직 목록이 없습니다. 더하기 단추로 추가하세요.</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">새 목록</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">목록</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">목록 이름은 비워 둘 수 없고 { } 또는 :를 쓸 수 없으며, date, page, pages, label, filename, title, author도 쓸 수 없습니다.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">{0} 목록이 이미 있습니다.</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">배치</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">페이지를 클릭하여 스탬프를 배치하세요</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">스탬프를 배치했습니다. 끌어서 위치를 바꿀 수 있습니다</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">텍스트 스탬프를 저장하지 못했습니다.</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">저장된 텍스트 스탬프를 읽지 못해 목록이 비어 있는 상태로 시작합니다. 읽을 수 없는 파일은 {0}(으)로 보관했습니다.</sys:String>
 </ResourceDictionary>

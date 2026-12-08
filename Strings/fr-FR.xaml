@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">Supprimer les pages sélectionnées</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">Déplacer la page vers le haut (réorganiser)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">Déplacer la page vers le bas (réorganiser)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">Outil Main - glisser pour faire défiler la page (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">Outil Sélection - cliquer sur les annotations, glisser pour sélectionner du texte, double-cliquer pour modifier (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">Outil Texte - cliquer pour ajouter du texte (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">Champ de texte remplissable : créer, sélectionner, déplacer, redimensionner ou supprimer des champs ; clic droit pour modifier la couleur de remplissage (F)</sys:String>
@@ -182,6 +183,7 @@ La page peut être remplacée par une image d'elle-même avec les zones marquée
     <sys:String x:Key="Str_KS_Title">Raccourcis clavier</sys:String>
     <sys:String x:Key="Str_KS_FormField">Champ de texte remplissable</sys:String>
     <sys:String x:Key="Str_KS_NextShape">Type de forme suivant</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">Surligner : rectangle ou pinceau</sys:String>
     <sys:String x:Key="Str_ToolSearch">Rechercher des outils</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Aucun outil ni aucune commande ne correspond</sys:String>
     <sys:String x:Key="Str_KS_File">FICHIER</sys:String>
@@ -464,6 +466,7 @@ Les redimensionner à une taille prise en charge ? Les pages conservent leur app
     <sys:String x:Key="Str_Lbl_Save">Enregistrer</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">Aplatir</sys:String>
     <sys:String x:Key="Str_Lbl_Print">Imprimer</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">Main</sys:String>
     <sys:String x:Key="Str_Lbl_Select">Sélectionner</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">Zoom arrière</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">Zoom avant</sys:String>
@@ -556,6 +559,13 @@ Les redimensionner à une taille prise en charge ? Les pages conservent leur app
     <sys:String x:Key="Str_Stamp_Opacity">Opacité</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">Refléter sur les pages en vis-à-vis (bord extérieur)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">{0} page(s) tamponnée(s)</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">Supprimer le contenu d'une zone</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">Le texte, les images et les dessins de cette zone sont retirés des pages, sans laisser de cadre, avant l'ajout des numéros de page et du filigrane.</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">Largeur (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">Hauteur (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">Zone effacée sur {0} page(s)</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">Impossible d'effacer la zone : {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">La page {0} contient, sous la zone, une image numérisée, un dégradé ou une illustration qui ne peut pas être supprimé séparément.&#10;&#10;La page peut être remplacée par une image d'elle-même avec la zone effacée en blanc. Le texte en dehors de la zone reste consultable par recherche, mais rien d'autre sur cette page ne pourra plus être modifié.</sys:String>
     <sys:String x:Key="Str_TT_StampTool">Tamponner les pages (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">Tamponner les pages</sys:String>
     <sys:String x:Key="Str_Pos_BottomCenter">Bas centre</sys:String>
@@ -1265,6 +1275,9 @@ Les redimensionner à une taille prise en charge ? Les pages conservent leur app
     <sys:String x:Key="Str_FD_FolderTooLong">Ce nom est trop long. Utilisez 255 caractères au maximum.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Un dossier ou un fichier portant ce nom existe déjà ici.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Le dossier n'a pas pu être créé :</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Trier</sys:String>
+    <sys:String x:Key="Str_FD_Location">Emplacement</sys:String>
+    <sys:String x:Key="Str_FD_Files">Fichiers</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">Vue détails</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Vue icônes</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Vue liste</sys:String>
@@ -1530,6 +1543,8 @@ Les redimensionner à une taille prise en charge ? Les pages conservent leur app
     <sys:String x:Key="Str_Bar_TT_ShapeBox">Boîte - tracez un rectangle</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">Ellipse - tracez un ovale</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">Forme libre - cliquez pour placer des points ; cliquez sur le premier point ou double-cliquez pour fermer, Échap annule, Retour arrière supprime le dernier point</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">Rectangle - faites glisser sur le texte pour suivre ses lignes, ou tracez un rectangle n'importe où</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">Pinceau - peignez à main levée sur l'écriture manuscrite, les numérisations et les images</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">Remplit l'intérieur de la forme</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">Fichiers récents</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">Options d'enregistrement</sys:String>
@@ -1553,8 +1568,11 @@ Les redimensionner à une taille prise en charge ? Les pages conservent leur app
     <sys:String x:Key="Str_Settings_Title">Paramètres de l'application</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Démarrage</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportement</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">Confidentialité</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">Demander pour les onglets ouverts à la fermeture</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">Avertir avant qu'une page devienne une image</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">Oublier les sites de confiance</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">Redemander avant d'ouvrir les PDF de {0}</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">Cela supprimera tous les paramètres enregistrés, les modules linguistiques OCR téléchargés et les fichiers temporaires.&#10;&#10;Vos fichiers PDF ne sont pas affectés. Continuer ?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">Les paramètres, les modules linguistiques et les fichiers temporaires ont été effacés.&#10;&#10;Redémarrez KillerPDF pour terminer la suppression des fichiers encore utilisés durant cette session.</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - Erreur inattendue</sys:String>
@@ -2693,4 +2711,37 @@ La modification, l'enregistrement et certaines autres fonctions peuvent ne pas f
     <sys:String x:Key="Str_WhatsNew_Removed">Supprimé</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Obsolète</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Afficher les nouveautés après les mises à jour</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">Tampons texte</sys:String>
+    <sys:String x:Key="Str_TStamp_None">Aucun tampon texte enregistré</sys:String>
+    <sys:String x:Key="Str_TStamp_New">Nouveau tampon</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">Listes</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">Modifier le tampon</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">Tampon texte</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">Saisissez le texte du tampon. Insérer ajoute la date, l'heure ou l'une de vos listes, remplies au moment où le tampon est placé.</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">Nom</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">Texte</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">Police</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">Taille</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">Insérer :</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">Date</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">Heure</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">Gras</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">Cadre</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">Aperçu</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">Tampon</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">Listes de tampons</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">Une liste contient les choix pour une partie du tampon, comme un nom ou un commentaire de relecture. Saisissez une valeur par ligne et choisissez la valeur par défaut.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">Nom de la liste</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">Par défaut</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">Valeurs, une par ligne</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">Aucune liste pour l'instant. Ajoutez-en une avec le bouton plus.</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">Nouvelle liste</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">Liste</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">Un nom de liste ne peut pas être vide, contenir { } ou :, ni être date, page, pages, label, filename, title ou author.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">Une liste nommée {0} existe déjà.</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">Placer</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">Cliquer sur la page pour placer le tampon</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">Tampon placé. Faites-le glisser pour le déplacer</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">Vos tampons texte n'ont pas pu être enregistrés.</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">Vos tampons texte enregistrés n'ont pas pu être lus, la liste démarre donc vide. Le fichier illisible a été conservé sous {0}.</sys:String>
 </ResourceDictionary>

@@ -96,8 +96,9 @@ namespace KillerPDF.Shell
         }
 
         // Privacy section (#146): don't remember recently opened files. Turning it ON also clears
-        // the existing list (matching the user's privacy expectation on a shared machine); the
-        // guard makes the settings-open sync a no-op so opening the panel never wipes anything.
+        // the existing list and where each file was left (matching the user's privacy expectation
+        // on a shared machine); the guard makes the settings-open sync a no-op so opening the panel
+        // never wipes anything.
         private void NoRecentCheck_Toggled(object sender, RoutedEventArgs e)
         {
             bool off = NoRecentCheck.IsChecked == true;
@@ -106,6 +107,7 @@ namespace KillerPDF.Shell
             {
                 App.SetSetting(App.NoRecentFilesSetting, "1");
                 App.ClearRecentFiles();
+                App.RemoveSetting(Services.DocStateHistory.Setting);
                 PopulateRecentFilesList();   // start screen hides its Recent box immediately
             }
             else
@@ -407,10 +409,74 @@ namespace KillerPDF.Shell
         private void SetToolbarHidden(bool hidden)
         {
             _toolbarHidden = hidden;
-            ToolbarRowBorder.Visibility = hidden ? Visibility.Collapsed : Visibility.Visible;
+            AnimateToolbarRow(hidden);
+            TitleToolbarBtn.Visibility = hidden ? Visibility.Visible : Visibility.Collapsed;
             App.SetSetting("ToolbarHidden", hidden ? "1" : "0");
             SyncToolbarMenuChecks();
             SetStatus(hidden ? string.Format(Loc("Str_St_ToolbarHidden"), GestureFor("Alt:M")) : Loc("Str_St_ToolbarShown"));
+        }
+
+        // The toolbar row glides shut and open the way the sidebar does (AnimateSidebarWidth): same
+        // duration and easing, and the row's content is frozen at its full height and anchored to
+        // the title bar, so the shrinking row clips it instead of squeezing the buttons, and the
+        // document pane slides up over it. Freezing the content also keeps ToolbarGrid's size
+        // steady, so the overflow reflow does not run on every frame.
+        private const int ToolbarSlideMs = 280;
+        private long _toolbarSlideGeneration;
+
+        private void AnimateToolbarRow(bool hide)
+        {
+            long generation = ++_toolbarSlideGeneration;
+            var row = ToolbarRowBorder;
+            var content = row.Child as FrameworkElement;
+
+            // Full screen owns the row's visibility while it is up; just keep the state for exit.
+            if (_fullScreen || content == null || !IsLoaded)
+            {
+                row.BeginAnimation(HeightProperty, null);
+                row.ClearValue(HeightProperty);
+                row.Visibility = hide || _fullScreen ? Visibility.Collapsed : Visibility.Visible;
+                return;
+            }
+
+            // Start from wherever the row is now, so a toggle that reverses a glide mid-way turns
+            // around in place instead of jumping.
+            double from = row.Visibility == Visibility.Visible ? row.ActualHeight : 0;
+            if (!hide)
+            {
+                // Lay the row out once at its natural height to learn the target. UpdateLayout runs
+                // before the next render, so the full-height row never paints.
+                row.BeginAnimation(HeightProperty, null);
+                row.ClearValue(HeightProperty);
+                content.ClearValue(HeightProperty);
+                row.Visibility = Visibility.Visible;
+                row.UpdateLayout();
+            }
+            double full = hide ? from : row.ActualHeight;
+            if (full <= 0) { row.Visibility = hide ? Visibility.Collapsed : Visibility.Visible; return; }
+
+            content.Height = content.ActualHeight;
+            content.VerticalAlignment = VerticalAlignment.Top;
+            row.ClipToBounds = true;
+            row.Height = from;
+
+            var anim = new DoubleAnimation(from, hide ? 0 : full,
+                new Duration(TimeSpan.FromMilliseconds(ToolbarSlideMs)))
+            {
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut },
+            };
+            anim.Completed += (_, _) =>
+            {
+                // A newer toggle took over mid-glide; it owns the row now.
+                if (generation != _toolbarSlideGeneration) return;
+                row.BeginAnimation(HeightProperty, null);
+                row.ClearValue(HeightProperty);
+                row.ClipToBounds = false;
+                content.ClearValue(HeightProperty);
+                content.ClearValue(VerticalAlignmentProperty);
+                if (hide) row.Visibility = Visibility.Collapsed;
+            };
+            row.BeginAnimation(HeightProperty, anim);
         }
 
 
@@ -505,6 +571,7 @@ namespace KillerPDF.Shell
                 // otherwise it vanishes into the overflow chevron and there's no way to tell what's active.
                 string? activeTool = _currentTool switch
                 {
+                    EditTool.Pan       => "pan",
                     EditTool.Text      => "text",
                     EditTool.FormField => "formfield",
                     EditTool.Line      => "line",

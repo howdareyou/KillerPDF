@@ -4,7 +4,7 @@ using System.Windows.Media;
 
 namespace KillerPDF
 {
-    public enum EditTool { Select, Text, FormField, Highlight, Strikethrough, Underline, Draw, Signature, Image, Crop, Line, Rotate, Shape, Measure, Redact }
+    public enum EditTool { Select, Pan, Text, FormField, Highlight, Strikethrough, Underline, Draw, Signature, Image, Crop, Line, Rotate, Shape, Measure, Redact }
 
     /// <summary>Sub-mode of the Shapes tool (#127 Phase 3): drag a rectangle or ellipse, or click
     /// out a free-form polygon vertex by vertex.</summary>
@@ -140,6 +140,11 @@ namespace KillerPDF
         // space (#536). Hand-drawn strokes keep their round ends. Not written when false, so ink serializes as before.
         [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
         public bool SquareEnds { get; set; }
+
+        // A stroke from the Highlight tool's Brush (#514): it multiplies like a highlight box, so the paper takes the
+        // color and the text under it stays dark. Not written when false, so ink serializes as before.
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+        public bool Highlighter { get; set; }
 
         // How long a sharp corner may get before it is cut flat, as a multiple of the stroke width: PDF's M operator.
         // WPF measures its limit against half the width, so the screen and thumbnail use twice this. At 4 a corner

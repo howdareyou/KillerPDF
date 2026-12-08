@@ -25,6 +25,10 @@
   <ItemGroup>
     <Compile Include="..\Controls\MotifPlacement.cs" Link="Controls\MotifPlacement.cs" />
     <Compile Include="..\Services\PageCardLayout.cs" Link="Services\PageCardLayout.cs" />
+    <Compile Include="..\Services\OcrWordBoxRepair.cs" Link="Services\OcrWordBoxRepair.cs" />
+    <Compile Include="..\Services\OcrRuleLines.cs" Link="Services\OcrRuleLines.cs" />
+    <Compile Include="..\Services\OcrBackground.cs" Link="Services\OcrBackground.cs" />
+    <Compile Include="..\Services\ToolbarCard.cs" Link="Services\ToolbarCard.cs" />
     <Compile Include="..\Controls\ComboDrop.cs" Link="Controls\ComboDrop.cs" />
     <Compile Include="..\Controls\AltDrag.cs" Link="Controls\AltDrag.cs" />
     <Compile Include="..\Controls\TwinPageBoxes.cs" Link="Controls\TwinPageBoxes.cs" />
@@ -154,6 +158,8 @@
     <Compile Include="..\Services\CrashTextScrub.cs" Link="Services\CrashTextScrub.cs" />
     <Compile Include="..\Services\ExternalLink.cs" Link="Services\ExternalLink.cs" />
     <Compile Include="..\Services\BrowserHostTrust.cs" Link="Services\BrowserHostTrust.cs" />
+    <Compile Include="..\Services\OneDriveFolders.cs" Link="Services\OneDriveFolders.cs" />
+    <Compile Include="..\Services\DocStateHistory.cs" Link="Services\DocStateHistory.cs" />
     <Compile Include="..\Services\MacroRedactionPass.cs" Link="Services\MacroRedactionPass.cs" />
     <Compile Include="..\Services\PerspectiveWarp.cs" Link="Services\PerspectiveWarp.cs" />
     <Compile Include="..\Services\PdfFontStyle.cs" Link="Services\PdfFontStyle.cs" />
@@ -230,6 +236,8 @@
     <Compile Include="..\Services\Signing\PfxFileCertificateProvider.cs" Link="Services\Signing\PfxFileCertificateProvider.cs" />
     <Compile Include="..\Services\Signing\SigningOutputPath.cs" Link="Services\Signing\SigningOutputPath.cs" />
     <Compile Include="..\Models\StampModels.cs" Link="Models\StampModels.cs" />
+    <Compile Include="..\Models\TextStamps.cs" Link="Models\TextStamps.cs" />
+    <Compile Include="..\Services\TextStampStore.cs" Link="Services\TextStampStore.cs" />
     <Compile Include="..\Shell\SidebarSide.cs" Link="Shell\SidebarSide.cs" />
     <Compile Include="..\Shell\ToolMenuIcons.cs" Link="Shell\ToolMenuIcons.cs" />
     <Compile Include="..\Shell\WindowFloor.cs" Link="Shell\WindowFloor.cs" />
@@ -337,6 +345,7 @@
     <Compile Include="..\PreviewHandler\ShellInterfaces.cs" Link="PreviewHandler\ShellInterfaces.cs" />
     <Compile Include="..\PreviewHandler\PreviewUiThread.cs" Link="PreviewHandler\PreviewUiThread.cs" />
     <Compile Include="..\Services\ShiftLaunch.cs" Link="Services\ShiftLaunch.cs" />
+    <Compile Include="..\Services\LaunchTarget.cs" Link="Services\LaunchTarget.cs" />
     <Compile Include="..\Services\CommandLinePath.cs" Link="Services\CommandLinePath.cs" />
     <Compile Include="..\Features\Cli\CliSecrets.cs" Link="Features\Cli\CliSecrets.cs" />
     <Compile Include="..\Packaging\KillerLauncher\PortableProcessIdentity.cs" Link="Packaging\PortableProcessIdentity.cs" />

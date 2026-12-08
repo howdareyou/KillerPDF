@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">নির্বাচিত পৃষ্ঠাগুলো মুছুন</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">পৃষ্ঠা উপরে সরান (পুনর্বিন্যাস)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">পৃষ্ঠা নিচে সরান (পুনর্বিন্যাস)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">হাত টুল - পৃষ্ঠা স্ক্রোল করতে টেনে আনুন (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">নির্বাচন টুল - অ্যানোটেশনে ক্লিক করুন, টেক্সট নির্বাচনে টেনে আনুন, সম্পাদনার জন্য ডাবল-ক্লিক করুন (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">টেক্সট টুল - টেক্সট যোগ করতে ক্লিক করুন (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">পূরণযোগ্য টেক্সট ক্ষেত্র - ক্ষেত্র তৈরি, নির্বাচন, সরানো, আকার পরিবর্তন বা মুছুন; পূরণের রঙ বদলাতে ডান-ক্লিক করুন (F)</sys:String>
@@ -178,6 +179,7 @@
     <sys:String x:Key="Str_KS_Title">কীবোর্ড শর্টকাট</sys:String>
     <sys:String x:Key="Str_KS_FormField">পূরণযোগ্য টেক্সট ক্ষেত্র</sys:String>
     <sys:String x:Key="Str_KS_NextShape">পরবর্তী আকৃতির ধরন</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">হাইলাইট বক্স বা ব্রাশ</sys:String>
     <sys:String x:Key="Str_ToolSearch">টুল খুঁজুন</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">মিলে যাওয়া কোনো টুল বা কমান্ড নেই</sys:String>
     <sys:String x:Key="Str_KS_File">ফাইল</sys:String>
@@ -397,6 +399,7 @@ Windows সেটিংস - ডিফল্ট অ্যাপ খুলবে�
     <sys:String x:Key="Str_Lbl_Save">সংরক্ষণ</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">সমতল</sys:String>
     <sys:String x:Key="Str_Lbl_Print">প্রিন্ট</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">হাত</sys:String>
     <sys:String x:Key="Str_Lbl_Select">নির্বাচন</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">ছোট করুন</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">বড় করুন</sys:String>
@@ -476,6 +479,13 @@ Windows সেটিংস - ডিফল্ট অ্যাপ খুলবে�
     <sys:String x:Key="Str_Stamp_Opacity">অস্বচ্ছতা</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">মুখোমুখি পৃষ্ঠায় মিরর করুন (বাইরের প্রান্ত)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">{0}টি পৃষ্ঠা স্ট্যাম্প করা হয়েছে</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">এলাকার বিষয়বস্তু সরান</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">এই এলাকার লেখা, ছবি ও আঁকা পৃষ্ঠা থেকে সরে যায়, কোনো বাক্স থাকে না, আর তারপর পৃষ্ঠা নম্বর ও ওয়াটারমার্ক বসে।</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">প্রস্থ (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">উচ্চতা (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">{0}টি পৃষ্ঠায় এলাকাটি পরিষ্কার করা হয়েছে</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">এলাকাটি পরিষ্কার করা যায়নি: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">{0} নম্বর পৃষ্ঠায় এলাকার নিচে স্ক্যান করা ছবি, গ্রেডিয়েন্ট বা চিত্র আছে যা আলাদাভাবে মোছা যায় না।&#10;&#10;পৃষ্ঠাটিকে তার নিজের একটি ছবি দিয়ে বদলানো যায়, যেখানে এলাকাটি সাদা করে পরিষ্কার করা থাকবে। এলাকার বাইরের লেখা খোঁজা যাবে, কিন্তু সেই পৃষ্ঠার আর কিছু পরে সম্পাদনা করা যাবে না।</sys:String>
     <sys:String x:Key="Str_Pos_Custom">কাস্টম (প্রিভিউতে টেনে আনুন)</sys:String>
     <sys:String x:Key="Str_TT_StampTool">পৃষ্ঠা স্ট্যাম্প করুন (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">পৃষ্ঠা স্ট্যাম্প করুন</sys:String>
@@ -1225,6 +1235,9 @@ Windows সেটিংস - ডিফল্ট অ্যাপ খুলবে�
     <sys:String x:Key="Str_FD_FolderTooLong">নামটি অনেক দীর্ঘ। সর্বোচ্চ ২৫৫টি অক্ষর ব্যবহার করুন।</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">এখানে এই নামে আগে থেকেই একটি ফোল্ডার বা ফাইল আছে।</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">ফোল্ডারটি তৈরি করা যায়নি:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">সাজান</sys:String>
+    <sys:String x:Key="Str_FD_Location">অবস্থান</sys:String>
+    <sys:String x:Key="Str_FD_Files">ফাইল</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">বিস্তারিত দেখা</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">আইকন দেখা</sys:String>
     <sys:String x:Key="Str_TT_ViewList">তালিকা দেখা</sys:String>
@@ -1511,6 +1524,8 @@ Windows সেটিংস - ডিফল্ট অ্যাপ খুলবে�
     <sys:String x:Key="Str_Bar_TT_ShapeBox">বাক্স - একটি আয়তক্ষেত্র টানুন</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">উপবৃত্ত - একটি ডিম্বাকৃতি টানুন</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">ফ্রিফর্ম - পয়েন্ট যোগ করতে ক্লিক করুন; বন্ধ করতে প্রথম পয়েন্টে ক্লিক বা ডাবল ক্লিক করুন, Esc বাতিল করে, Backspace শেষ পয়েন্ট মুছে দেয়</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">বক্স - টেক্সটের উপর টেনে লাইন ধরে চিহ্নিত করুন, বা যেকোনো জায়গায় বক্স আঁকুন</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">ব্রাশ - হাতের লেখা, স্ক্যান ও ছবির উপর মুক্তহস্তে রং করুন</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">আকৃতির ভিতরটা পূরণ করে</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">সাম্প্রতিক ফাইল</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">সংরক্ষণের বিকল্প</sys:String>
@@ -1534,8 +1549,11 @@ Windows সেটিংস - ডিফল্ট অ্যাপ খুলবে�
     <sys:String x:Key="Str_Settings_Title">অ্যাপ সেটিংস</sys:String>
     <sys:String x:Key="Str_Settings_Startup">স্টার্টআপ</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">আচরণ</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">গোপনীয়তা</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">বন্ধ করার সময় খোলা ট্যাব সম্পর্কে জিজ্ঞাসা করুন</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">পৃষ্ঠা ছবিতে পরিণত হওয়ার আগে সতর্ক করুন</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">বিশ্বস্ত সাইটগুলো ভুলে যান</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">{0} থেকে পিডিএফ খোলার আগে আবার জিজ্ঞাসা করুন</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">এটি সংরক্ষিত সব সেটিংস, ডাউনলোড করা OCR ভাষা প্যাক এবং অস্থায়ী ফাইল মুছে ফেলবে।&#10;&#10;আপনার PDF ফাইলগুলি প্রভাবিত হবে না। চালিয়ে যাবেন?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">সেটিংস, ভাষা প্যাক এবং অস্থায়ী ফাইল মুছে ফেলা হয়েছে।&#10;&#10;এই সেশনে এখনও ব্যবহৃত ফাইলগুলি মোছা সম্পূর্ণ করতে KillerPDF পুনরায় চালু করুন।</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - অপ্রত্যাশিত ত্রুটি</sys:String>
@@ -2673,4 +2691,37 @@ KillerPDF কি মেরামতের চেষ্টা করবে? এ�
     <sys:String x:Key="Str_WhatsNew_Removed">সরানো হয়েছে</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">বাতিলের পথে</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">আপডেটের পরে পরিবর্তনের তালিকা দেখান</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">টেক্সট স্ট্যাম্প</sys:String>
+    <sys:String x:Key="Str_TStamp_None">কোনো সংরক্ষিত টেক্সট স্ট্যাম্প নেই</sys:String>
+    <sys:String x:Key="Str_TStamp_New">নতুন স্ট্যাম্প</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">তালিকা</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">স্ট্যাম্প সম্পাদনা</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">টেক্সট স্ট্যাম্প</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">স্ট্যাম্পের লেখা টাইপ করুন। সন্নিবেশ থেকে তারিখ, সময় বা আপনার কোনো তালিকা যোগ করা যায়, যা স্ট্যাম্প বসানোর সময় পূরণ হয়।</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">নাম</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">লেখা</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">ফন্ট</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">আকার</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">সন্নিবেশ:</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">তারিখ</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">সময়</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">বোল্ড</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">ফ্রেম</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">প্রিভিউ</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">স্ট্যাম্প</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">স্ট্যাম্পের তালিকা</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">একটি তালিকায় স্ট্যাম্পের একটি অংশের বিকল্পগুলো থাকে, যেমন একটি নাম বা পর্যালোচনার মন্তব্য। প্রতি লাইনে একটি মান লিখুন এবং ডিফল্ট মান বেছে নিন।</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">তালিকার নাম</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">ডিফল্ট</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">মান, প্রতি লাইনে একটি</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">এখনও কোনো তালিকা নেই। যোগ বোতাম দিয়ে একটি যোগ করুন।</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">নতুন তালিকা</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">তালিকা</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">তালিকার নাম খালি রাখা যাবে না, এতে { } বা : থাকতে পারবে না, এবং এটি date, page, pages, label, filename, title বা author হতে পারবে না।</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">{0} নামে একটি তালিকা আগে থেকেই আছে।</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">বসান</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">স্ট্যাম্প বসাতে পৃষ্ঠায় ক্লিক করুন</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">স্ট্যাম্প বসানো হয়েছে। সরাতে টেনে আনুন</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">আপনার টেক্সট স্ট্যাম্পগুলো সংরক্ষণ করা যায়নি।</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">আপনার সংরক্ষিত টেক্সট স্ট্যাম্পগুলো পড়া যায়নি, তাই তালিকা খালি অবস্থায় শুরু হচ্ছে। অপাঠযোগ্য ফাইলটি {0} নামে রাখা হয়েছে।</sys:String>
 </ResourceDictionary>

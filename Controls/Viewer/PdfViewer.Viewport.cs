@@ -1888,7 +1888,9 @@ namespace KillerPDF.Controls
             RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
 
             var overlay = BuildPageOverlay(pi, pageDipW, pageDipH, null);
-            overlay.Cursor = CursorForTool(_currentTool);
+            overlay.Cursor = _isPanning
+                ? DragCursors.Closed
+                : (_spaceHeld || _currentTool == EditTool.Pan ? DragCursors.Open : CursorForTool(_currentTool));
 
             var pageGrid = new Grid();
             pageGrid.Children.Add(img);
@@ -2274,6 +2276,7 @@ namespace KillerPDF.Controls
         protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
         {
             base.OnDpiChanged(oldDpi, newDpi);
+            RefreshTabTuck();
             if (HasReadDocument) StartRerenderTimer();
         }
 

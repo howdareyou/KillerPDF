@@ -119,6 +119,8 @@ namespace KillerPDF.Shell
         private byte _drawOpacity { get => ActiveViewer.DrawOpacityRef; set => ActiveViewer.DrawOpacityRef = value; }
         private bool _lineLevel { get => ActiveViewer.LineLevelRef; set => ActiveViewer.LineLevelRef = value; }
         private bool _highlightErase { get => ActiveViewer.HighlightEraseRef; set => ActiveViewer.HighlightEraseRef = value; }
+        private bool _highlightBrush { get => ActiveViewer.HighlightBrushRef; set => ActiveViewer.HighlightBrushRef = value; }
+        private double _highlightWidth { get => ActiveViewer.HighlightWidthRef; set => ActiveViewer.HighlightWidthRef = value; }
         private bool _drawErase { get => ActiveViewer.DrawEraseRef; set => ActiveViewer.DrawEraseRef = value; }
         private Color _highlightColor { get => ActiveViewer.HighlightColorRef; set => ActiveViewer.HighlightColorRef = value; }
         // Strikethrough / underline lines: opaque red by default.
@@ -236,6 +238,12 @@ namespace KillerPDF.Shell
             get => ActiveViewer.PendingSignatureRef;
             set
             {
+                // Arming a signature drops an armed text stamp, so one click never places both.
+                if (value is not null)
+                {
+                    _pendingTextStampTemplate = null;
+                    _pendingTextStampText = null;
+                }
                 ActiveViewer.PendingSignatureRef = value;
                 ActiveViewer.ResetSignatureGhost();
                 UpdateSignaturePlacementHint();
@@ -281,6 +289,7 @@ namespace KillerPDF.Shell
             get => _view.CurrentPage;
             set { _view.CurrentPage = value; if (PageList.SelectedIndex != value) PageList.SelectedIndex = value; }
         }
+        private readonly Button _toolPanBtn = null!;
         private readonly Button _toolSelectBtn = null!;
         private readonly Button _toolFormFieldBtn = null!;
         private readonly Button _toolTextBtn = null!;
@@ -293,7 +302,6 @@ namespace KillerPDF.Shell
         private readonly Button _saveAsBtnRef = null!;
         private readonly Button _closeFileBtnRef = null!;
         private readonly ComboBox _zoomBox = null!;
-        private readonly Grid _portableBadge = null!;
         private readonly TextBox _pageJumpBox = null!;
         private readonly TextBlock _pageTotalLabel = null!;
         /// <summary>The sidebar list and the total above it, so the two cannot be set apart.</summary>
@@ -315,6 +323,9 @@ namespace KillerPDF.Shell
 
         /// <summary>The footer version label, which lives in the kit's FooterCorner.</summary>
         private System.Windows.Controls.TextBlock VersionLabel => FooterVersionCell.VersionText;
+
+        /// <summary>The portable link, between the version and the copyright in the kit's FooterCorner.</summary>
+        private System.Windows.Controls.TextBlock PortableBadge => FooterVersionCell.PortableText;
 
         public MainWindow() : this((Controls.PdfViewer.DocumentSession?)null)
         {
@@ -342,8 +353,12 @@ namespace KillerPDF.Shell
                 { TabDragGhost, TabDropCaret, ShortcutsOverlay, AboutOverlay, WhatsNewOverlay })
                 KillerPDF.Presentation.ViewportOcclusion.SetOccludes(over, true);
             // Trash Polka: the second pane (card and active tab) carries its own piece, pinned to the window like the first.
-            Controls.ThemeMotif.SetSecondPane(ViewerB, true);            // The footer version is the kit FooterCorner's; the name keeps FindName("VersionLabel") working.
+            Controls.ThemeMotif.SetSecondPane(ViewerB, true);
+            // The footer version is the kit FooterCorner's; the name keeps FindName("VersionLabel") working.
             RegisterName("VersionLabel", VersionLabel);
+            // A click, Enter or Space on the version opens About. The link's Click covers all three; the kit's
+            // VersionClick is a mouse event and cannot carry this RoutedEventArgs handler.
+            KillerFamily.Controls.FooterLink.AddClickHandler(VersionLabel, VersionLabel_Click);
             RestoreWindowBounds();
             _about = new Features.About.AboutController(this);
             _ownsWindowGeometry = App.RegisterDocumentWindow(this);
@@ -370,7 +385,15 @@ namespace KillerPDF.Shell
             // the mouse-up can be lost and the dragged annotation would stay glued to the cursor with the
             // canvas still holding mouse capture. End any in-progress gesture on deactivate so control is
             // restored the moment the user comes back.
-            Deactivated += (_, _) => { if (_isDraggingAnnot || _isResizingSig) FinishStuckGesture(); };
+            Deactivated += (_, _) =>
+            {
+                if (_isDraggingAnnot || _isResizingSig) FinishStuckGesture();
+                _spaceHeld = false;
+                Viewer.EndPanExt();
+                ViewerB.EndPanExt();
+                Viewer.SyncPanCursorExt();
+                ViewerB.SyncPanCursorExt();
+            };
             // These three live inside the PdfViewer control, and a UserControl is its own
             // namescope - FindName would return NULL SILENTLY rather than throw, so the failure
             // would surface much later as an unrelated NullReference. Take them off the control
@@ -386,6 +409,7 @@ namespace KillerPDF.Shell
             _pageContentGrid  = ActiveViewer.PageGrid;
             _pageContentPanel = ActiveViewer.PageHost;
             _continuousPanel  = ActiveViewer.ContinuousHost;
+            _toolPanBtn = (Button)FindName("ToolPanBtn")!;
             _toolSelectBtn = (Button)FindName("ToolSelectBtn")!;
             _toolFormFieldBtn = (Button)FindName("ToolFormFieldBtn")!;
             _toolTextBtn = (Button)FindName("ToolTextBtn")!;
@@ -414,8 +438,6 @@ namespace KillerPDF.Shell
                 if (_zoomBox.Template?.FindName("PART_EditableTextBox", _zoomBox) is TextBox etb)
                     etb.SelectionBrush = System.Windows.Media.Brushes.Transparent;
             };
-            _portableBadge = (Grid)FindName("PortableBadge")!;
-            _portableBadge.SizeChanged += (_, _) => ScheduleFadeRefresh();
             _pageJumpBox = (TextBox)FindName("PageJumpBox")!;
             _pageTotalLabel = (TextBlock)FindName("PageTotalLabel")!;
             _sidebarPages = new Controls.SidebarPageBinding(PageList, _pageTotalLabel);
@@ -464,6 +486,7 @@ namespace KillerPDF.Shell
             IndexToolbarButtons();
             OutlineTree.SelectedItemChanged += OutlineTree_SelectedItemChanged;
             LoadSignatures();
+            LoadTextStamps();
             BuildContextMenu();
             SetTool(EditTool.Select);
             TrackGrainBrushes();
@@ -553,6 +576,10 @@ namespace KillerPDF.Shell
                 FlushPendingExternalOpen();   // a forward that landed before the panes were wired
 
                 var args = Environment.GetCommandLineArgs();
+                // #555: the document this launch names, with the page it asks for (--page N or file.pdf#page=N).
+                Services.LaunchTarget? launch = args.Length > 1
+                    && Services.LaunchTarget.FromArguments(args[1..], File.Exists) is { } named
+                    && File.Exists(named.Path) ? named : null;
                 // #513: the files of an Explorer open that started KillerPDF as its command handler.
                 IReadOnlyList<string> explorerFiles = App.TakeExplorerLaunch()?.Paths ?? [];
                 // #267 follow-up: route every killerpdf: launch to OpenFromExternal, valid or not.
@@ -593,8 +620,10 @@ namespace KillerPDF.Shell
                         EnsureInitialSession();
                     }
                     RebuildTabStrip();
-                    if (args.Length > 1 && (File.Exists(args[1]) || Services.ProtocolRegistrar.IsHandoffLaunch(args[1]))
-                        && !updateRestart.Files.Contains(args[1], StringComparer.OrdinalIgnoreCase))
+                    if (launch is { } restartLaunch
+                        && !updateRestart.Files.Contains(restartLaunch.Path, StringComparer.OrdinalIgnoreCase))
+                        OpenFromExternal(restartLaunch.Message);
+                    else if (launch is null && args.Length > 1 && Services.ProtocolRegistrar.IsHandoffLaunch(args[1]))
                         OpenFromExternal(args[1]);
                     foreach (string file in explorerFiles)
                         if (!updateRestart.Files.Contains(file, StringComparer.OrdinalIgnoreCase)) OpenFromExternal(file);
@@ -612,10 +641,9 @@ namespace KillerPDF.Shell
                     // later launches of the same selection forward.
                     foreach (string image in openedImages) OpenFromExternal(image);
                 }
-                else if (args.Length > 1 && (System.IO.File.Exists(args[1]) ||
-                    Services.ProtocolRegistrar.IsHandoffLaunch(args[1])))
+                else if (launch is not null || args.Length > 1 && Services.ProtocolRegistrar.IsHandoffLaunch(args[1]))
                 {
-                    OpenFromExternal(args[1]);
+                    OpenFromExternal(launch?.Message ?? args[1]);
                 }
                 else
                 {
@@ -823,6 +851,8 @@ namespace KillerPDF.Shell
                 App.SetSetting("DrawColor",     ToolColorHex(draw.Draw));
                 App.SetSetting("DrawWidth",     draw.Width.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 App.SetSetting("DrawOpacity",   draw.Opacity.ToString());
+                App.SetSetting("HighlightWidth", draw.HighlightWidth.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                App.SetSetting("HighlightBrush", _highlightBrush ? "1" : "0");
                 App.SetSetting("TextFontSize",  _textFontSize.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 App.SetSetting("TextFontName",  _textFontName);
                 App.SetSetting("TextBold",      _textBold ? "1" : "0");
@@ -844,6 +874,9 @@ namespace KillerPDF.Shell
                 if (double.TryParse(App.GetSetting("DrawWidth"), System.Globalization.NumberStyles.Float,
                         System.Globalization.CultureInfo.InvariantCulture, out double dw) && dw > 0) _drawWidth = dw;
                 if (byte.TryParse(App.GetSetting("DrawOpacity"), out byte dop)) _drawOpacity = dop;
+                if (double.TryParse(App.GetSetting("HighlightWidth"), System.Globalization.NumberStyles.Float,
+                        System.Globalization.CultureInfo.InvariantCulture, out double hw) && hw > 0) _highlightWidth = hw;
+                _highlightBrush = App.GetSetting("HighlightBrush") == "1";
 
                 if (double.TryParse(App.GetSetting("TextFontSize"), System.Globalization.NumberStyles.Float,
                         System.Globalization.CultureInfo.InvariantCulture, out double tfs) && tfs > 0) _textFontSize = tfs;

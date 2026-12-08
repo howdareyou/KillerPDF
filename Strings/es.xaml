@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">Eliminar páginas seleccionadas</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">Subir página (reordenar)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">Bajar página (reordenar)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">Herramienta Mano - arrastrar para desplazar la página (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">Herramienta de selección - clic en anotaciones, arrastrar para seleccionar texto, doble clic para editar (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">Herramienta de texto - clic para agregar texto (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">Campo de texto rellenable - crea, selecciona, mueve, cambia el tamaño o elimina campos; haz clic derecho para cambiar el color de relleno (F)</sys:String>
@@ -178,6 +179,7 @@ La página se puede sustituir por una imagen de sí misma con las áreas marcada
     <sys:String x:Key="Str_KS_Title">Atajos de teclado</sys:String>
     <sys:String x:Key="Str_KS_FormField">Campo de texto rellenable</sys:String>
     <sys:String x:Key="Str_KS_NextShape">Siguiente tipo de forma</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">Resaltar: rectángulo o pincel</sys:String>
     <sys:String x:Key="Str_ToolSearch">Buscar herramientas</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">No hay herramientas ni comandos que coincidan</sys:String>
     <sys:String x:Key="Str_KS_File">ARCHIVO</sys:String>
@@ -397,6 +399,7 @@ Abre Configuración de Windows - Aplicaciones predeterminadas.</sys:String>
     <sys:String x:Key="Str_Lbl_Save">Guardar</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">Aplanar</sys:String>
     <sys:String x:Key="Str_Lbl_Print">Imprimir</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">Mano</sys:String>
     <sys:String x:Key="Str_Lbl_Select">Seleccionar</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">Alejar</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">Acercar</sys:String>
@@ -476,6 +479,13 @@ Abre Configuración de Windows - Aplicaciones predeterminadas.</sys:String>
     <sys:String x:Key="Str_Stamp_Opacity">Opacidad</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">Reflejar en páginas enfrentadas (borde exterior)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">{0} página(s) selladas</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">Quitar contenido de un área</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">El texto, las imágenes y los dibujos de esta área se quitan de las páginas, sin dejar ningún recuadro, antes de añadir los números de página y la marca de agua.</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">Anchura (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">Altura (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">Área despejada en {0} página(s)</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">No se pudo despejar el área: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">La página {0} tiene una imagen escaneada, un degradado o una ilustración bajo el área que no se puede eliminar por separado.&#10;&#10;La página se puede sustituir por una imagen de sí misma con el área en blanco. El texto fuera del área sigue siendo buscable, pero nada más de esa página se podrá editar después.</sys:String>
     <sys:String x:Key="Str_Pos_Custom">Personalizada (arrastrar en la vista previa)</sys:String>
     <sys:String x:Key="Str_TT_StampTool">Sellar páginas (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">Sellar páginas</sys:String>
@@ -1225,6 +1235,9 @@ Abre Configuración de Windows - Aplicaciones predeterminadas.</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">Ese nombre es demasiado largo. Usa 255 caracteres como máximo.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Aquí ya hay una carpeta o un archivo con ese nombre.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">No se pudo crear la carpeta:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Ordenar</sys:String>
+    <sys:String x:Key="Str_FD_Location">Ubicación</sys:String>
+    <sys:String x:Key="Str_FD_Files">Archivos</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">Vista de detalles</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Vista de iconos</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Vista de lista</sys:String>
@@ -1511,6 +1524,8 @@ Abre Configuración de Windows - Aplicaciones predeterminadas.</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeBox">Caja - arrastre un rectángulo</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">Elipse - arrastre un óvalo</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">Forma libre - haga clic para añadir puntos; clic en el primer punto o doble clic para cerrar, Esc cancela, Retroceso elimina el último punto</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">Rectángulo - arrastre sobre el texto para seguir sus líneas, o dibuje un rectángulo en cualquier lugar</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">Pincel - pinte a mano alzada sobre escritura a mano, escaneos e imágenes</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">Rellena el interior de la forma</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">Archivos recientes</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">Opciones de guardado</sys:String>
@@ -1534,8 +1549,11 @@ Abre Configuración de Windows - Aplicaciones predeterminadas.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Configuración de la aplicación</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Inicio</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamiento</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">Privacidad</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">Preguntar por las pestañas abiertas al cerrar</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">Avisar antes de que una página se convierta en imagen</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">Olvidar los sitios de confianza</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">Volver a preguntar antes de abrir PDF de {0}</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">Esto borrará todos los ajustes guardados, los paquetes de idioma de OCR descargados y los archivos temporales.&#10;&#10;Tus archivos PDF no se ven afectados. ¿Continuar?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">Se borraron los ajustes, los paquetes de idioma y los archivos temporales.&#10;&#10;Reinicia KillerPDF para terminar de borrar los archivos que sigan en uso en esta sesión.</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - Error inesperado</sys:String>
@@ -2673,4 +2691,37 @@ Es posible que la edición, el guardado y algunas otras funciones no funcionen c
     <sys:String x:Key="Str_WhatsNew_Removed">Eliminado</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Obsoleto</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Mostrar los cambios tras cada actualización</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">Sellos de texto</sys:String>
+    <sys:String x:Key="Str_TStamp_None">No hay sellos de texto guardados</sys:String>
+    <sys:String x:Key="Str_TStamp_New">Nuevo sello</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">Listas</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">Editar sello</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">Sello de texto</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">Escriba el texto del sello. Insertar añade la fecha, la hora o una de sus listas, que se completan al colocar el sello.</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">Nombre</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">Texto</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">Fuente</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">Tamaño</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">Insertar:</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">Fecha</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">Hora</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">Negrita</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">Marco</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">Vista previa</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">Sello</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">Listas de sellos</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">Una lista guarda las opciones para una parte del sello, como un nombre o un comentario de revisión. Escriba un valor por línea y elija el predeterminado.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">Nombre de la lista</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">Predeterminado</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">Valores, uno por línea</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">Aún no hay listas. Añada una con el botón más.</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">Nueva lista</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">Lista</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">El nombre de una lista no puede estar vacío ni usar { } o :, y no puede ser date, page, pages, label, filename, title ni author.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">Ya existe una lista llamada {0}.</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">Colocar</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">Haga clic en la página para colocar el sello</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">Sello colocado. Arrástrelo para moverlo</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">No se pudieron guardar sus sellos de texto.</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">No se pudieron leer sus sellos de texto guardados, así que la lista empieza vacía. El archivo ilegible se conservó como {0}.</sys:String>
 </ResourceDictionary>

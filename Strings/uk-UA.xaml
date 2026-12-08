@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">Видалити вибрані сторінки</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">Перемістити сторінку вгору (змінити порядок)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">Перемістити сторінку вниз (змінити порядок)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">Рука - перетягніть для прокручування сторінки (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">Вибір - натисніть анотацію, перетягніть для виділення тексту, двічі натисніть для редагування (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">Текст - натисніть, щоб додати текст (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">Текстове поле для заповнення - створюйте, вибирайте, переміщуйте, змінюйте розмір або видаляйте поля; права кнопка миші змінює колір заливки (F)</sys:String>
@@ -182,6 +183,7 @@
     <sys:String x:Key="Str_KS_Title">Комбінації клавіш</sys:String>
     <sys:String x:Key="Str_KS_FormField">Текстове поле для заповнення</sys:String>
     <sys:String x:Key="Str_KS_NextShape">Наступний тип фігури</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">Виділення: прямокутник або пензель</sys:String>
     <sys:String x:Key="Str_ToolSearch">Пошук інструментів</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Немає відповідних інструментів або команд</sys:String>
     <sys:String x:Key="Str_KS_File">ФАЙЛ</sys:String>
@@ -464,6 +466,7 @@ KillerPDF не створюватиме двох установлених коп
     <sys:String x:Key="Str_Lbl_Save">Зберегти</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">Зведення</sys:String>
     <sys:String x:Key="Str_Lbl_Print">Друк</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">Рука</sys:String>
     <sys:String x:Key="Str_Lbl_Select">Вибір</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">Зменшити</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">Збільшити</sys:String>
@@ -556,6 +559,13 @@ KillerPDF не створюватиме двох установлених коп
     <sys:String x:Key="Str_Stamp_Opacity">Непрозорість</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">Віддзеркалювати на суміжних сторінках (зовнішній край)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">Штамп проставлено на сторінках: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">Видалити вміст області</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">Текст, зображення й малюнки в цій області зникають зі сторінок, без рамки на їхньому місці, ще до того, як буде додано номери сторінок і водяний знак.</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">Ширина (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">Висота (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">Область очищено на сторінках: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">Не вдалося очистити область: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">На сторінці {0} під областю є відскановане зображення, градієнт або графіка, які не можна видалити окремо.&#10;&#10;Сторінку можна замінити її зображенням, на якому область очищено до білого. Текст поза областю залишиться доступним для пошуку, але нічого іншого на цій сторінці згодом редагувати не можна.</sys:String>
     <sys:String x:Key="Str_TT_StampTool">Штамп на сторінках (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">Штамп на сторінках</sys:String>
     <sys:String x:Key="Str_Pos_BottomCenter">Знизу по центру</sys:String>
@@ -1265,6 +1275,9 @@ KillerPDF не створюватиме двох установлених коп
     <sys:String x:Key="Str_FD_FolderTooLong">Ця назва задовга. Використовуйте не більше 255 символів.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Тут уже є папка або файл із такою назвою.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Не вдалося створити папку:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Сортування</sys:String>
+    <sys:String x:Key="Str_FD_Location">Розташування</sys:String>
+    <sys:String x:Key="Str_FD_Files">Файли</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">Подробиці</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Піктограми</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Список</sys:String>
@@ -1530,6 +1543,8 @@ KillerPDF не створюватиме двох установлених коп
     <sys:String x:Key="Str_Bar_TT_ShapeBox">Прямокутник - перетягніть прямокутник</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">Еліпс - перетягніть овал</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">Довільна - натискайте точки; натисніть першу точку або двічі клацніть, щоб замкнути, Esc скасовує, Backspace видаляє останню точку</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">Прямокутник - проведіть по тексту, щоб виділити його рядки, або намалюйте прямокутник будь-де</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">Пензель - малюйте від руки поверх рукописного тексту, сканів і зображень</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">Залити внутрішню частину фігури</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">Нещодавні файли</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">Параметри збереження</sys:String>
@@ -1553,8 +1568,11 @@ KillerPDF не створюватиме двох установлених коп
     <sys:String x:Key="Str_Settings_Title">Параметри застосунку</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Поведінка</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">Конфіденційність</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">Запитувати про відкриті вкладки під час закриття</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">Попереджати, перш ніж сторінка стане зображенням</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">Забути довірені сайти</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">Знову питати перед відкриттям PDF із сайтів: {0}</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">Буде видалено всі збережені параметри, завантажені мовні пакети OCR і тимчасові файли.&#10;&#10;Ваші файли PDF не постраждають. Продовжити?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">Параметри, мовні пакети й тимчасові файли очищено.&#10;&#10;Перезапустіть KillerPDF, щоб завершити очищення файлів, які ще використовуються в цьому сеансі.</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - Неочікувана помилка</sys:String>
@@ -2693,4 +2711,37 @@ KillerPDF не створюватиме двох установлених коп
     <sys:String x:Key="Str_WhatsNew_Removed">Вилучено</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Застаріло</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Показувати список змін після оновлень</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">Текстові штампи</sys:String>
+    <sys:String x:Key="Str_TStamp_None">Немає збережених текстових штампів</sys:String>
+    <sys:String x:Key="Str_TStamp_New">Новий штамп</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">Списки</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">Змінити штамп</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">Текстовий штамп</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">Введіть текст штампа. Кнопкою «Вставити» додаються дата, час або один із ваших списків; вони заповнюються, коли штамп розміщується.</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">Назва</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">Текст</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">Шрифт</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">Розмір</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">Вставити:</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">Дата</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">Час</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">Жирний</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">Рамка</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">Попередній перегляд</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">Штамп</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">Списки для штампів</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">Список містить варіанти для однієї частини штампа, наприклад ім'я або коментар перевірки. Введіть по одному значенню в рядку й виберіть значення за замовчуванням.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">Назва списку</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">За замовчуванням</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">Значення, по одному в рядку</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">Списків поки немає. Додайте список кнопкою з плюсом.</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">Новий список</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">Список</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">Назва списку не може бути порожньою, містити { } або : і не може бути date, page, pages, label, filename, title або author.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">Список із назвою {0} уже існує.</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">Розмістити</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">Натисніть на сторінці, щоб розмістити штамп</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">Штамп розміщено. Перетягніть, щоб перемістити його</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">Не вдалося зберегти текстові штампи.</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">Не вдалося прочитати збережені текстові штампи, тому список починається порожнім. Нечитабельний файл збережено як {0}.</sys:String>
 </ResourceDictionary>

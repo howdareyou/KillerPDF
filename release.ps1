@@ -644,7 +644,7 @@ try {
         } else {
             Write-Host "    Updating README source link to $Tag"
             [System.IO.File]::WriteAllText($readmePath, $readmeNew)
-            git commit README.md -m "v${Version} - docs: point README source link at release" --quiet
+            git commit --only README.md -m "v${Version} - docs: point README source link at release" --quiet
             if ($LASTEXITCODE -ne 0) { throw "README source-link commit failed" }
         }
     }
@@ -656,7 +656,7 @@ try {
     # block (version, released, size, sha256), the verEgg footer on every page, and the
     # translated footers in kp-i18n.js are rewritten and committed BEFORE the tag.
     # Two site-specific differences from Killendar's copy: the hash is stored LOWERCASE
-    # here, and the size row carries a '~' prefix. ReadAllText/WriteAllText keep the files
+    # here, and the size row is the exact size with no '~' prefix. ReadAllText/WriteAllText keep the files
     # BOM-less UTF-8 (PS 5.1 Set-Content -Encoding UTF8 adds a BOM).
     # ONE source of truth for the release date: the csproj <ReleaseDate> the preflight
     # already checked against the CHANGELOG - Get-Date would stamp whatever day the script
@@ -675,7 +675,7 @@ try {
     $releaseFields = @(
         @{ Pattern = '(<span class="k"[^>]*>version</span>&nbsp;<span class="v">)KillerPDF v[0-9]+\.[0-9]+\.[0-9]+'; Value = "KillerPDF v$Version" },
         @{ Pattern = '(<span class="k"[^>]*>released</span>&nbsp;<span class="v">)[0-9]{4}-[0-9]{2}-[0-9]{2}'; Value = $releaseDate },
-        @{ Pattern = '(<span class="k"[^>]*>size</span>&nbsp;<span class="v">)[^<]*'; Value = "~$exeMB MB exe" },
+        @{ Pattern = '(<span class="k"[^>]*>size</span>&nbsp;<span class="v">)[^<]*'; Value = "$exeMB MB exe" },
         @{ Pattern = '(<span class="v hash">)[0-9A-Fa-f]{32}<br>[0-9A-Fa-f]{32}'; Value = $hashLower.Substring(0, 32) + '<br>' + $hashLower.Substring(32, 32) }
     )
     foreach ($field in $releaseFields) {
@@ -696,7 +696,7 @@ try {
         Write-Host "    DryRun: would write these release facts to pdf-landing and commit:" -ForegroundColor Yellow
         Write-Host "      version  : KillerPDF v$Version"
         Write-Host "      released : $releaseDate"
-        Write-Host "      size     : ~$exeMB MB exe"
+        Write-Host "      size     : $exeMB MB exe"
         Write-Host "      sha256   : $hashLower"
         Write-Host "      verEgg   : v$Version on index, help, technical, engine, about + kp-i18n.js"
     } else {
@@ -715,8 +715,11 @@ try {
 
         $siteDirty = git status --porcelain pdf-landing
         if ($siteDirty) {
-            git add pdf-landing
-            git commit -m "v${Version} - docs: update landing release info" --quiet
+            $siteCommitFiles = @(Get-ChildItem -LiteralPath $siteDir -Filter '*.html' -File -Recurse | ForEach-Object { $_.FullName }) +
+                @((Join-Path $siteDir 'kp-i18n.js'), (Join-Path $siteDir 'engine/engine-site-facts.js'))
+            git add -- @siteCommitFiles
+            if ($LASTEXITCODE -ne 0) { throw "Landing page staging failed. Nothing was pushed or published." }
+            git commit --only @siteCommitFiles -m "v${Version} - docs: update landing release info" --quiet
             if ($LASTEXITCODE -ne 0) { throw "Landing page commit failed" }
             Write-Host "    pdf-landing updated to v$Version (pushed with the release)"
             Write-Host "    Remember: killerpdf.net does NOT auto-deploy. Drag pdf-landing/ into Cloudflare Pages." -ForegroundColor Yellow
@@ -762,6 +765,7 @@ try {
     }
 
     git fetch origin $defaultBranch --quiet
+    if ($LASTEXITCODE -ne 0) { throw "Could not refresh origin before release publication. Nothing was pushed or published." }
     if ($releaseBase -ne (git rev-parse "origin/$defaultBranch").Trim()) {
         if ($DryRun) { Write-Warning "Local $defaultBranch and origin/$defaultBranch differ. A real release requires pushing or pulling first." }
         else { throw "origin/$defaultBranch moved while the release ran. Pull, then run the release again. Local release commits were not pushed." }
@@ -835,6 +839,7 @@ try {
 
     Write-Host "`n==> Tagging $Tag..." -ForegroundColor Cyan
     git tag -a $Tag -m "KillerPDF $Tag"
+    if ($LASTEXITCODE -ne 0) { throw "Tag creation failed. No release tag was pushed or published." }
     git push origin $Tag
     if ($LASTEXITCODE -ne 0) { throw "Tag push failed. The release commits are on origin/$defaultBranch but no tag or release exists; push $Tag and create the release, or delete the local tag and run again." }
 

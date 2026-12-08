@@ -59,16 +59,25 @@ public sealed class PdfExtractedWord
 {
     internal PdfExtractedWord(IEnumerable<PdfExtractedLetter> letters)
     {
-        Letters = Array.AsReadOnly(letters.ToArray());
+        PdfExtractedLetter[] drawn = letters.ToArray();
+        IReadOnlyList<PdfExtractedLetter> reading = PdfReadingOrder.Letters(drawn);
+        DrawnLetters = Array.AsReadOnly(drawn);
+        // Most words are already in reading order, so they share one list.
+        Letters = ReferenceEquals(reading, drawn) ? DrawnLetters : Array.AsReadOnly(reading.ToArray());
         Text = string.Concat(Letters.Select(l => l.Value));
         BoundingBox = PdfContentBounds.Union(Letters.Select(l => l.BoundingBox));
     }
-    /// <summary>Gets the word text.</summary>
+    /// <summary>Gets the word text in reading order.</summary>
     public string Text { get; }
     /// <summary>Gets the word bounds.</summary>
     public PdfContentBounds BoundingBox { get; }
-    /// <summary>Gets the constituent characters in content order.</summary>
+    /// <summary>Gets the constituent characters in reading order, which is content order except for
+    /// right-to-left text drawn left to right.</summary>
     public IReadOnlyList<PdfExtractedLetter> Letters { get; }
+    /// <summary>Gets the constituent characters in content order, the order their glyphs were drawn.
+    /// The first and last of these are the ends of the word's baseline; for right-to-left text drawn
+    /// left to right they are the reverse of <see cref="Letters"/>.</summary>
+    public IReadOnlyList<PdfExtractedLetter> DrawnLetters { get; }
 }
 
 /// <summary>An image placement in PDF coordinates.</summary>
@@ -206,12 +215,12 @@ public sealed class PdfExtractedLine
         Runs = Array.AsReadOnly(runs.ToArray());
         RunTexts = Array.AsReadOnly(Runs.Select((run, index) =>
             index > 0 && PdfTextJoin.IsWordGap(Runs[index - 1], run) ? " " + run.Text : run.Text).ToArray());
-        Text = string.Concat(RunTexts);
+        Text = PdfReadingOrder.Line(string.Concat(RunTexts), Runs);
         BoundingBox = PdfContentBounds.Union(Runs.Select(run => run.BoundingBox));
         WritingDirection = Runs[0].WritingDirection;
     }
 
-    /// <summary>Gets the line text in content order.</summary>
+    /// <summary>Gets the line text in reading order.</summary>
     public string Text { get; }
     /// <summary>Gets the line bounds in PDF points.</summary>
     public PdfContentBounds BoundingBox { get; }
@@ -410,6 +419,6 @@ public sealed class PdfPageContent
             current.Add(letter);
         }
         Flush();
-        return words;
+        return PdfReadingOrder.Words(words);
     }
 }

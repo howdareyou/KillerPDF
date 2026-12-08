@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">Xóa các trang đã chọn</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">Di chuyển trang lên trên (sắp xếp lại)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">Di chuyển trang xuống dưới (sắp xếp lại)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">Công cụ bàn tay - kéo để cuộn trang (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">Công cụ chọn - nhấp vào chú thích, kéo để chọn văn bản, nhấp đúp để chỉnh sửa (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">Công cụ văn bản - nhấp để thêm văn bản (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">Trường văn bản điền được - tạo, chọn, di chuyển, thay đổi kích thước hoặc xóa các trường; nhấp chuột phải để đổi màu tô (F)</sys:String>
@@ -182,6 +183,7 @@ Có thể thay trang bằng hình ảnh của chính nó với các vùng đã �
     <sys:String x:Key="Str_KS_Title">Phím tắt bàn phím</sys:String>
     <sys:String x:Key="Str_KS_FormField">Trường văn bản điền được</sys:String>
     <sys:String x:Key="Str_KS_NextShape">Loại hình vẽ tiếp theo</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">Đánh dấu: hộp hoặc cọ</sys:String>
     <sys:String x:Key="Str_ToolSearch">Tìm công cụ</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Không có công cụ hoặc lệnh phù hợp</sys:String>
     <sys:String x:Key="Str_KS_File">TỆP</sys:String>
@@ -464,6 +466,7 @@ Thu phóng chúng về kích thước được hỗ trợ? Các trang vẫn gi�
     <sys:String x:Key="Str_Lbl_Save">Lưu</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">Làm phẳng</sys:String>
     <sys:String x:Key="Str_Lbl_Print">In</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">Bàn tay</sys:String>
     <sys:String x:Key="Str_Lbl_Select">Chọn</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">Thu nhỏ</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">Phóng to</sys:String>
@@ -556,6 +559,13 @@ Thu phóng chúng về kích thước được hỗ trợ? Các trang vẫn gi�
     <sys:String x:Key="Str_Stamp_Opacity">Độ mờ</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">Đối xứng trên các trang đối diện (cạnh ngoài)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">Đã đóng dấu {0} trang</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">Xóa nội dung trong vùng</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">Văn bản, hình ảnh và hình vẽ trong vùng này bị gỡ khỏi các trang, không để lại khung nào, trước khi số trang và hình mờ được thêm vào.</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">Chiều rộng (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">Chiều cao (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">Đã dọn vùng trên {0} trang</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">Không thể dọn vùng: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">Trang {0} có hình quét, dải chuyển màu hoặc hình vẽ bên dưới vùng mà không thể xóa riêng.&#10;&#10;Có thể thay trang bằng hình ảnh của chính nó với vùng được làm trắng. Văn bản ngoài vùng vẫn tìm kiếm được, nhưng sau đó không thể chỉnh sửa gì khác trên trang đó.</sys:String>
     <sys:String x:Key="Str_TT_StampTool">Đóng dấu trang (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">Đóng dấu trang</sys:String>
     <sys:String x:Key="Str_Pos_BottomCenter">Giữa dưới</sys:String>
@@ -1265,6 +1275,9 @@ Thu phóng chúng về kích thước được hỗ trợ? Các trang vẫn gi�
     <sys:String x:Key="Str_FD_FolderTooLong">Tên này quá dài. Hãy dùng tối đa 255 ký tự.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Ở đây đã có thư mục hoặc tệp với tên này.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Không thể tạo thư mục:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Sắp xếp</sys:String>
+    <sys:String x:Key="Str_FD_Location">Vị trí</sys:String>
+    <sys:String x:Key="Str_FD_Files">Tệp</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">Chế độ xem chi tiết</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Chế độ xem biểu tượng</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Chế độ xem danh sách</sys:String>
@@ -1530,6 +1543,8 @@ Thu phóng chúng về kích thước được hỗ trợ? Các trang vẫn gi�
     <sys:String x:Key="Str_Bar_TT_ShapeBox">Hộp - kéo một hình chữ nhật</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">Hình elip - kéo một hình bầu dục</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">Tự do - nhấp các điểm; nhấp vào điểm đầu tiên hoặc nhấp đúp để đóng, Esc để hủy, Backspace để xóa điểm cuối cùng</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">Hộp - kéo trên văn bản để tô theo dòng, hoặc vẽ hộp ở bất kỳ đâu</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">Cọ - tô tự do lên chữ viết tay, bản quét và hình ảnh</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">Làm đầy bên trong hình dạng</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">Tệp gần đây</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">Tùy chọn lưu</sys:String>
@@ -1553,8 +1568,11 @@ Thu phóng chúng về kích thước được hỗ trợ? Các trang vẫn gi�
     <sys:String x:Key="Str_Settings_Title">Cài đặt ứng dụng</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Khởi động</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Hành vi</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">Quyền riêng tư</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">Hỏi về các tab đang mở khi đóng</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">Cảnh báo trước khi trang chuyển thành hình ảnh</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">Quên các trang đáng tin cậy</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">Hỏi lại trước khi mở tệp PDF từ {0}</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">Thao tác này sẽ xóa tất cả cài đặt đã lưu, gói ngôn ngữ OCR đã tải xuống và các tệp tạm thời.&#10;&#10;Các tệp PDF của bạn sẽ không bị ảnh hưởng. Bạn có muốn tiếp tục không?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">Đã xóa cài đặt, gói ngôn ngữ và tệp tạm thời.&#10;&#10;Hãy khởi động lại KillerPDF để hoàn tất việc dọn dẹp mọi tệp vẫn đang được sử dụng trong phiên này.</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - Lỗi không mong muốn</sys:String>
@@ -2693,4 +2711,37 @@ Chỉnh sửa, lưu và một số tính năng khác có thể không hoạt đ�
     <sys:String x:Key="Str_WhatsNew_Removed">Đã gỡ bỏ</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Không còn dùng</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Hiện nhật ký thay đổi sau khi cập nhật</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">Dấu văn bản</sys:String>
+    <sys:String x:Key="Str_TStamp_None">Không có dấu văn bản nào được lưu</sys:String>
+    <sys:String x:Key="Str_TStamp_New">Dấu mới</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">Danh sách</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">Sửa dấu</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">Dấu văn bản</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">Nhập nội dung của dấu. Chèn sẽ thêm ngày, giờ hoặc một danh sách của bạn, được điền vào khi đặt dấu.</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">Tên</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">Nội dung</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">Phông chữ</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">Cỡ</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">Chèn:</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">Ngày</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">Giờ</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">Đậm</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">Khung</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">Xem trước</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">Dấu</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">Danh sách cho dấu</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">Một danh sách chứa các lựa chọn cho một phần của dấu, chẳng hạn tên người hoặc nhận xét kiểm tra. Nhập mỗi giá trị trên một dòng và chọn giá trị mặc định.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">Tên danh sách</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">Mặc định</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">Giá trị, mỗi dòng một giá trị</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">Chưa có danh sách nào. Thêm bằng nút dấu cộng.</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">Danh sách mới</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">Danh sách</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">Tên danh sách không được để trống hoặc chứa { } hay :, và không được là date, page, pages, label, filename, title hoặc author.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">Đã có danh sách tên {0}.</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">Đặt</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">Nhấp vào trang để đặt dấu</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">Đã đặt dấu. Kéo để di chuyển</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">Không thể lưu các dấu văn bản của bạn.</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">Không đọc được các dấu văn bản đã lưu nên danh sách bắt đầu trống. Tệp không đọc được đã được giữ lại dưới tên {0}.</sys:String>
 </ResourceDictionary>

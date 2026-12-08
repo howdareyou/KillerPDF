@@ -89,6 +89,13 @@ namespace KillerPDF
             KillerFamily.Accessibility.AccessibleControls.Initialize();
             KillerFamily.Theming.AccentShadow.Initialize();
             KillerFamily.Layout.ShortcutHints.Initialize(GetSetting, SetSetting);
+            // A long card header line fades at the card's edge, scrolls to its end once when the card opens, and
+            // scrolls under the pointer, as a tab title does.
+            KillerFamily.Controls.CardBuilder.LineScroll = clip =>
+            {
+                Controls.TabTitleScroll.SetHoverSource(clip, clip);
+                Controls.TabTitleScroll.PlayWhenShown(clip);
+            };
             if (IsStartupSmoke)
             {
                 RunStartupSmoke(e);
@@ -185,6 +192,7 @@ namespace KillerPDF
                     return;
                 }
                 ExplorerLaunch = request;
+                StartedByExplorerCommand = true;
             }
 
             // #479: Save as KillerPDF on images in Explorer. Headless like the CLI, and before the
@@ -275,10 +283,10 @@ namespace KillerPDF
                     Shutdown(images.All(image => InstanceChannel.Value.TrySend(Path.GetFullPath(image))) ? 0 : 1);
                     return;
                 }
-                var fwd = e.Args.FirstOrDefault(a => !a.StartsWith('/'));
-                // #513: a PDF opened with Shift held asks the running window for a new window.
-                if (StartedWithShift && fwd is not null && File.Exists(fwd))
-                    fwd = Services.ShiftLaunch.Mark(Path.GetFullPath(fwd));
+                // #555: the page a launch names goes across in the message, as path#page=N. #513: a PDF
+                // opened with Shift held marks that whole message, page and all, to ask for a new window.
+                Services.LaunchTarget? target = Services.LaunchTarget.FromArguments(e.Args, File.Exists);
+                string? fwd = Services.ShiftLaunch.ForwardMessage(target, StartedWithShift, File.Exists, Path.GetFullPath);
                 Shutdown(InstanceChannel.Value.ForwardLaunch(fwd));
                 return;
             }
@@ -322,6 +330,10 @@ namespace KillerPDF
             var mainWindow = new MainWindow();
             StartupTrace.Mark("MainWindow constructed");
             mainWindow.Show();
+            // #551: COM starts the open verb's process, not Explorer, so Windows does not bring its first
+            // window forward the way it does for a program the foreground app started. Explorer does grant
+            // the process foreground permission before Execute, and it holds until here, so claim it.
+            if (StartedByExplorerCommand) mainWindow.RestoreAndActivate();
             Controls.ThemeMotif.PrewarmWhenIdle(mainWindow);
             StartupTrace.Mark("MainWindow.Show returned");
             // After Show: under OnLastWindowClose, a prompt shown before the main window is the app's
@@ -464,6 +476,9 @@ namespace KillerPDF
 
         /// <summary>#513: the selection Explorer handed this process as the open verb's command handler.</summary>
         private static Services.ExplorerOpenRequest? ExplorerLaunch;
+
+        // #551: this process is the Explorer open verb's command handler, which COM started.
+        private static bool StartedByExplorerCommand;
 
         /// <summary>
         /// The Explorer selection that started KillerPDF, once. On a cold start the first window is the new
@@ -1057,6 +1072,10 @@ namespace KillerPDF
             trig.Setters.Add(new Setter(Button.BackgroundProperty, hoverBg));
             trig.Setters.Add(new Setter(Button.ForegroundProperty, Brushes.White));
             s.Triggers.Add(trig);
+            // Pressed lightens the hover fill, like the Windows caption close button.
+            var pressed = new Trigger { Property = Button.IsPressedProperty, Value = true };
+            pressed.Setters.Add(new Setter(UIElement.OpacityProperty, 0.75));
+            s.Triggers.Add(pressed);
 
             return new Button
             {
@@ -1709,6 +1728,9 @@ namespace KillerPDF
             hoverTrigger.Setters.Add(new Setter(Button.BackgroundProperty, redHover));
             hoverTrigger.Setters.Add(new Setter(Button.ForegroundProperty, Brushes.White));
             closeBtnStyle.Triggers.Add(hoverTrigger);
+            var pressedTrigger = new Trigger { Property = Button.IsPressedProperty, Value = true };
+            pressedTrigger.Setters.Add(new Setter(UIElement.OpacityProperty, 0.75));
+            closeBtnStyle.Triggers.Add(pressedTrigger);
 
             var closeBtn = new Button
             {

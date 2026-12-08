@@ -22,44 +22,81 @@ namespace KillerPDF.Services
             string? characterWhitelist, CancellationToken cancellationToken)
         {
             TesseractEngine engine = NativeEngine();
-            if (!string.IsNullOrEmpty(characterWhitelist))
+            bool restricted = !string.IsNullOrEmpty(characterWhitelist);
+            if (restricted)
                 engine.SetVariable("tessedit_char_whitelist", characterWhitelist);
             try
             {
-                using Pix pix = CreateGrayscalePix(image, cancellationToken);
-                using var page = engine.Process(pix);
-                string text = page.GetText() ?? "";
-                float confidence = page.GetMeanConfidence();
-                var words = new List<PdfOcrPixelWord>();
-
-                using var iter = page.GetIterator();
-                iter.Begin();
-                do
-                {
-                    if (iter.TryGetBoundingBox(PageIteratorLevel.Word, out var bounds))
-                    {
-                        string word = iter.GetText(PageIteratorLevel.Word) ?? "";
-                        if (!string.IsNullOrWhiteSpace(word))
-                        {
-                            words.Add(new PdfOcrPixelWord(word,
-                                iter.GetConfidence(PageIteratorLevel.Word) / 100f,
-                                bounds.X1, bounds.Y1, bounds.X2, bounds.Y2));
-                        }
-                    }
-                }
-                while (iter.Next(PageIteratorLevel.Word));
-
-                return new PdfOcrResult(text, confidence, words);
+                // Whitelisted field reads keep their pixels untouched; flattening and rule stripping were measured on
+                // whole pages only. Fills go first, so a dark cell is white before the stripper looks for rules.
+                var gray = new Gray(restricted ? image.Pixels
+                    : OcrRuleLines.Strip(OcrBackground.Flatten(image.Pixels.Span, image.Width, image.Height),
+                        image.Width, image.Height), image.Width, image.Height);
+                cancellationToken.ThrowIfCancellationRequested();
+                using Pix pix = CreateGrayscalePix(gray, cancellationToken);
+                using Page page = engine.Process(pix);
+                return new PdfOcrResult(page.GetText() ?? "", page.GetMeanConfidence(), ReadWords(page, gray));
             }
             finally
             {
-                if (!string.IsNullOrEmpty(characterWhitelist))
+                if (restricted)
                     engine.SetVariable("tessedit_char_whitelist", string.Empty);
             }
         }
 
-        private static unsafe Pix CreateGrayscalePix(
-            PdfOcrPreparedImage image, CancellationToken cancellationToken)
+        private readonly record struct Gray(ReadOnlyMemory<byte> Pixels, int Width, int Height);
+
+        private static List<PdfOcrPixelWord> ReadWords(Page page, Gray image)
+        {
+            var words = new List<PdfOcrPixelWord>();
+            var squashed = new List<(int Letters, int Leading, int Trailing)>();
+            var letters = new List<(int Left, int Right)>();
+            using var iter = page.GetIterator();
+            iter.Begin();
+            do
+            {
+                if (iter.TryGetBoundingBox(PageIteratorLevel.Word, out var bounds))
+                {
+                    string word = iter.GetText(PageIteratorLevel.Word) ?? "";
+                    if (!string.IsNullOrWhiteSpace(word) && bounds.X2 > bounds.X1 && bounds.Y2 > bounds.Y1)
+                    {
+                        float confidence = iter.GetConfidence(PageIteratorLevel.Word) / 100f;
+                        letters.Clear();
+                        do
+                        {
+                            if (iter.TryGetBoundingBox(PageIteratorLevel.Symbol, out var letter))
+                                letters.Add((letter.X1, letter.X2));
+                        }
+                        while (!iter.IsAtFinalOf(PageIteratorLevel.Word, PageIteratorLevel.Symbol)
+                            && iter.Next(PageIteratorLevel.Word, PageIteratorLevel.Symbol));
+                        (int leading, int trailing) = OcrWordBoxRepair.SquashedLetters(letters);
+                        words.Add(new PdfOcrPixelWord(word, confidence, bounds.X1, bounds.Y1, bounds.X2, bounds.Y2));
+                        squashed.Add((letters.Count, leading, trailing));
+                    }
+                }
+            }
+            while (iter.Next(PageIteratorLevel.Word));
+
+            // Repaired after every word is known, so each box stops at its neighbors on the same line.
+            for (int i = 0; i < words.Count; i++)
+            {
+                (int count, int leading, int trailing) = squashed[i];
+                if (leading == 0 && trailing == 0) continue;
+                PdfOcrPixelWord word = words[i];
+                int floor = 0, ceiling = image.Width;
+                foreach (PdfOcrPixelWord other in words)
+                {
+                    if (ReferenceEquals(other, word) || other.Bottom <= word.Top || other.Top >= word.Bottom) continue;
+                    if (other.Right <= word.Left) floor = Math.Max(floor, other.Right);
+                    else if (other.Left >= word.Right) ceiling = Math.Min(ceiling, other.Left);
+                }
+                words[i] = OcrWordBoxRepair.Repair(word, count, leading, trailing,
+                    image.Pixels.Span, image.Width, image.Height, floor, ceiling);
+            }
+            return words;
+        }
+
+        private static unsafe Pix CreateGrayscalePix(Gray image, CancellationToken cancellationToken)
         {
             Pix pix = Pix.Create(image.Width, image.Height, 8);
             PixData data = pix.GetData();

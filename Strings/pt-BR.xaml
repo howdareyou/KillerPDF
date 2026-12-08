@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">Excluir páginas selecionadas</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">Mover página para cima (reordenar)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">Mover página para baixo (reordenar)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">Ferramenta mão - arraste para rolar a página (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">Ferramenta de seleção - clique em anotações, arraste para selecionar texto, clique duas vezes para editar (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">Ferramenta de texto - clique para adicionar texto (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">Campo de texto preenchível - crie, selecione, mova, redimensione ou exclua campos; clique com o botão direito para mudar a cor de preenchimento (F)</sys:String>
@@ -182,6 +183,7 @@ A página pode ser substituída por uma imagem dela mesma com as áreas marcadas
     <sys:String x:Key="Str_KS_Title">Atalhos de teclado</sys:String>
     <sys:String x:Key="Str_KS_FormField">Campo de texto preenchível</sys:String>
     <sys:String x:Key="Str_KS_NextShape">Próximo tipo de forma</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">Realçar: caixa ou pincel</sys:String>
     <sys:String x:Key="Str_ToolSearch">Pesquisar ferramentas</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Nenhuma ferramenta ou comando correspondente</sys:String>
     <sys:String x:Key="Str_KS_File">ARQUIVO</sys:String>
@@ -464,6 +466,7 @@ Dimensioná-las para um tamanho aceito? As páginas mantêm a aparência e as pr
     <sys:String x:Key="Str_Lbl_Save">Salvar</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">Nivelar</sys:String>
     <sys:String x:Key="Str_Lbl_Print">Imprimir</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">Mão</sys:String>
     <sys:String x:Key="Str_Lbl_Select">Selecionar</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">Diminuir zoom</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">Aumentar zoom</sys:String>
@@ -556,6 +559,13 @@ Dimensioná-las para um tamanho aceito? As páginas mantêm a aparência e as pr
     <sys:String x:Key="Str_Stamp_Opacity">Opacidade</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">Espelhar em páginas opostas (borda externa)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">{0} página(s) carimbada(s)</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">Remover conteúdo da área</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">Texto, imagens e desenhos nesta área saem das páginas, sem deixar nenhuma caixa, antes de os números de página e a marca d'água serem aplicados.</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">Largura (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">Altura (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">Área limpa em {0} página(s)</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">Não foi possível limpar a área: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">A página {0} tem uma imagem digitalizada, um degradê ou uma ilustração sob a área que não pode ser removida sozinha.&#10;&#10;A página pode ser substituída por uma imagem dela mesma com a área em branco. O texto fora da área continua pesquisável, mas nada mais nessa página poderá ser editado depois.</sys:String>
     <sys:String x:Key="Str_TT_StampTool">Carimbar páginas (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">Carimbar páginas</sys:String>
     <sys:String x:Key="Str_Pos_BottomCenter">Inferior central</sys:String>
@@ -1265,6 +1275,9 @@ Dimensioná-las para um tamanho aceito? As páginas mantêm a aparência e as pr
     <sys:String x:Key="Str_FD_FolderTooLong">Esse nome é muito longo. Use no máximo 255 caracteres.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Já existe uma pasta ou um arquivo com esse nome aqui.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Não foi possível criar a pasta:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Classificar</sys:String>
+    <sys:String x:Key="Str_FD_Location">Local</sys:String>
+    <sys:String x:Key="Str_FD_Files">Arquivos</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">Visualização em detalhes</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Visualização em ícones</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Visualização em lista</sys:String>
@@ -1530,6 +1543,8 @@ Dimensioná-las para um tamanho aceito? As páginas mantêm a aparência e as pr
     <sys:String x:Key="Str_Bar_TT_ShapeBox">Caixa - arraste um retângulo</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">Elipse - arraste um oval</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">Forma livre - clique em pontos; clique no primeiro ponto ou clique duas vezes para fechar, Esc cancela, Backspace remove o último ponto</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">Caixa - arraste sobre o texto para seguir suas linhas ou desenhe uma caixa em qualquer lugar</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">Pincel - pinte à mão livre sobre escrita à mão, digitalizações e imagens</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">Preencher o interior da forma</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">Arquivos recentes</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">Opções de salvamento</sys:String>
@@ -1553,8 +1568,11 @@ Dimensioná-las para um tamanho aceito? As páginas mantêm a aparência e as pr
     <sys:String x:Key="Str_Settings_Title">Configurações do aplicativo</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Inicialização</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">Privacidade</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">Perguntar sobre as abas abertas ao fechar</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">Avisar antes que uma página vire imagem</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">Esquecer sites confiáveis</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">Perguntar de novo antes de abrir PDFs de {0}</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">Isso excluirá todas as configurações salvas, os pacotes de idioma de OCR baixados e os arquivos temporários.&#10;&#10;Seus arquivos PDF não serão afetados. Continuar?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">As configurações, os pacotes de idioma e os arquivos temporários foram apagados.&#10;&#10;Reinicie o KillerPDF para concluir a limpeza de quaisquer arquivos ainda em uso nesta sessão.</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - Erro inesperado</sys:String>
@@ -2693,4 +2711,37 @@ A edição, o salvamento e alguns outros recursos podem não funcionar corretame
     <sys:String x:Key="Str_WhatsNew_Removed">Removido</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Obsoleto</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Mostrar as novidades após atualizações</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">Carimbos de texto</sys:String>
+    <sys:String x:Key="Str_TStamp_None">Nenhum carimbo de texto salvo</sys:String>
+    <sys:String x:Key="Str_TStamp_New">Novo carimbo</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">Listas</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">Editar carimbo</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">Carimbo de texto</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">Digite o texto do carimbo. Inserir adiciona a data, a hora ou uma das suas listas, preenchidas quando o carimbo é posicionado.</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">Nome</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">Texto</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">Fonte</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">Tamanho</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">Inserir:</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">Data</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">Hora</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">Negrito</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">Moldura</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">Visualização</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">Carimbo</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">Listas de carimbos</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">Uma lista guarda as opções para uma parte do carimbo, como um nome ou um comentário de revisão. Digite um valor por linha e escolha o padrão.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">Nome da lista</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">Padrão</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">Valores, um por linha</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">Nenhuma lista ainda. Adicione uma com o botão de mais.</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">Nova lista</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">Lista</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">O nome de uma lista não pode ficar vazio nem usar { } ou :, e não pode ser date, page, pages, label, filename, title ou author.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">Já existe uma lista chamada {0}.</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">Posicionar</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">Clique na página para posicionar o carimbo</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">Carimbo posicionado. Arraste para movê-lo</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">Não foi possível salvar seus carimbos de texto.</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">Não foi possível ler seus carimbos de texto salvos, então a lista começa vazia. O arquivo ilegível foi mantido como {0}.</sys:String>
 </ResourceDictionary>

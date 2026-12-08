@@ -45,8 +45,8 @@ public sealed class ToolOptionsBarTests
         });
     }
 
-    // ui BF-003: the control edges came from a fixed gray, so they stayed gray in every theme. They take the
-    // family's card border, which is what the Print window's checkboxes use.
+    // ui BF-003: the control edges came from a fixed gray, so they stayed gray in every theme. The swatch chip
+    // and the check box take the family's card border, which is what the Print window's checkboxes use.
     [Fact]
     public void OptionControlEdgesFollowTheThemeBorderBrush()
     {
@@ -56,21 +56,103 @@ public sealed class ToolOptionsBarTests
             var host = new StackPanel();
             host.Resources["CardBorderBrush"] = edge;
             var swatch = (ToggleButton)ToolOptionsControls.Swatch(Colors.Red, false, "Red", () => { });
-            var step = (Button)ToolOptionsControls.Step("+", "More", () => { });
-            var icon = (ToggleButton)ToolOptionsControls.IconToggle(new Border(), false, "Bold", () => { });
             var check = (CheckBox)ToolOptionsControls.Check("Level", false, "Level", _ => { });
-            foreach (var c in new Control[] { swatch, step, icon, check }) host.Children.Add(c);
+            foreach (var c in new Control[] { swatch, check }) host.Children.Add(c);
 
             var chip = (Border)swatch.Content;
-            step.ApplyTemplate();
-            icon.ApplyTemplate();
             check.ApplyTemplate();
 
             Assert.Same(edge, chip.BorderBrush);
-            Assert.Same(edge, ((Border)step.Template.FindName("face", step)).BorderBrush);
-            Assert.Same(edge, ((Border)icon.Template.FindName("face", icon)).BorderBrush);
             Assert.Same(edge, ((Border)check.Template.FindName("box", check)).BorderBrush);
         });
+    }
+
+    // The option buttons look like the main toolbar's: no edge at rest, the row hover fill with grain over it
+    // on hover, the selection fill and text while pressed or checked, and no shadow in any state.
+    [Fact]
+    public void OptionButtonsWearTheMainToolbarFace()
+    {
+        RunSta(() =>
+        {
+            var host = new StackPanel();
+            var radius = new CornerRadius(7);
+            var grainTile = new SolidColorBrush(Colors.Olive);
+            var text = new SolidColorBrush(Colors.HotPink);
+            host.Resources["ControlCornerRadius"] = radius;
+            host.Resources["GrainTileBrush"] = grainTile;
+            host.Resources["TextBrush"] = text;
+            var step = (Button)ToolOptionsControls.Step("+", "More", () => { });
+            var icon = (ToggleButton)ToolOptionsControls.IconToggle(new Border(), true, "Bold", () => { });
+            var swatch = (ToggleButton)ToolOptionsControls.Swatch(Colors.Red, true, "Red", () => { });
+            foreach (var c in new Control[] { step, icon, swatch }) host.Children.Add(c);
+
+            foreach (Control c in new Control[] { step, icon, swatch })
+            {
+                c.ApplyTemplate();
+                var face = (Border)c.Template.FindName("face", c);
+                Assert.Equal(new Thickness(0), face.BorderThickness);
+                Assert.Equal(radius, face.CornerRadius);
+                var grain = (Border)c.Template.FindName("grain", c);
+                Assert.Equal(Visibility.Collapsed, grain.Visibility);
+                Assert.Same(grainTile, grain.Background);
+
+                var triggers = c.Template.Triggers.OfType<Trigger>().ToList();
+                Trigger hover = triggers.Single(t => t.Property == UIElement.IsMouseOverProperty);
+                Assert.Equal("RowHoverBrush", SetterKey(hover, "face", Border.BackgroundProperty));
+                Assert.Contains(hover.Setters.OfType<Setter>(), s => s.TargetName == "grain" && Equals(s.Value, Visibility.Visible));
+                Trigger pressed = triggers.Single(t => t.Property == System.Windows.Controls.Primitives.ButtonBase.IsPressedProperty);
+                Assert.Equal("SelectionBg", SetterKey(pressed, "face", Border.BackgroundProperty));
+                Assert.Equal("SelectionFg", SetterKey(pressed, null, Control.ForegroundProperty));
+                Assert.True(triggers.IndexOf(pressed) > triggers.IndexOf(hover));
+                // The Win98 bar edge: raised on hover, sunk while held. Its thickness tokens are 0
+                // outside 98SE, whose hover fill matches the bar.
+                Assert.Equal("ToolHoverBevelLightThickness", SetterKey(hover, "bevelLight", Border.BorderThicknessProperty));
+                Assert.Equal("ToolHoverBevelDarkThickness", SetterKey(hover, "bevelDark", Border.BorderThicknessProperty));
+                Assert.Equal("BevelDarkBrush", SetterKey(pressed, "bevelLight", Border.BorderBrushProperty));
+                Assert.Equal("BevelLightBrush", SetterKey(pressed, "bevelDark", Border.BorderBrushProperty));
+                Assert.DoesNotContain(triggers.SelectMany(t => t.Setters.OfType<Setter>()), s => s.Property == UIElement.EffectProperty);
+            }
+
+            // Bold, Italic and the shape kinds latch like the main toolbar's active tool; a swatch shows its ring instead.
+            Trigger on = icon.Template.Triggers.OfType<Trigger>().Single(t => t.Property == ToggleButton.IsCheckedProperty);
+            Assert.Equal("SelectionBg", SetterKey(on, "face", Border.BackgroundProperty));
+            Assert.Equal("SelectionFg", SetterKey(on, null, Control.ForegroundProperty));
+            var iconTriggers = icon.Template.Triggers.OfType<Trigger>().ToList();
+            Assert.True(iconTriggers.IndexOf(on) > iconTriggers.FindIndex(t => t.Property == System.Windows.Controls.Primitives.ButtonBase.IsPressedProperty));
+            Assert.DoesNotContain(swatch.Template.Triggers.OfType<Trigger>(), t => t.Property == ToggleButton.IsCheckedProperty);
+
+            // Glyphs take the face's text color, so a text glyph turns with the face.
+            Assert.Equal(DependencyProperty.UnsetValue, ((TextBlock)step.Content).ReadLocalValue(TextBlock.ForegroundProperty));
+            Assert.Same(text, ((TextBlock)step.Content).Foreground);
+
+            // A drawn shape glyph follows the face too: text color at rest, selection text when checked.
+            var selectionText = new SolidColorBrush(Colors.Teal);
+            host.Resources["SelectionFg"] = selectionText;
+            var offBox = new System.Windows.Shapes.Rectangle { Width = 13, Height = 9 };
+            var onBox = new System.Windows.Shapes.Rectangle { Width = 13, Height = 9 };
+            ToolOptionsControls.FollowFace(offBox);
+            ToolOptionsControls.FollowFace(onBox);
+            host.Children.Add(ToolOptionsControls.IconToggle(offBox, false, "Box", () => { }));
+            host.Children.Add(ToolOptionsControls.IconToggle(onBox, true, "Ellipse", () => { }));
+            host.Measure(new Size(400, 100));
+            host.Arrange(new Rect(0, 0, 400, 100));
+            host.UpdateLayout();
+            Assert.Same(text, offBox.Stroke);
+            Assert.Same(selectionText, onBox.Stroke);
+
+            // A checked button on a disabled bar keeps its selection text over the selection face.
+            var off = (ToggleButton)ToolOptionsControls.IconToggle(new Border(), true, "Underline", () => { });
+            off.IsEnabled = false;
+            host.Children.Add(off);
+            host.Measure(new Size(400, 100));
+            host.Arrange(new Rect(0, 0, 400, 100));
+            host.UpdateLayout();
+            Assert.Same(selectionText, off.Foreground);
+        });
+
+        static string? SetterKey(Trigger t, string? target, DependencyProperty p) =>
+            t.Setters.OfType<Setter>().Single(s => s.TargetName == target && s.Property == p).Value is DynamicResourceExtension d
+                ? d.ResourceKey as string : null;
     }
 
     // A language or theme change rebuilds the open bars from this catalog. The Measure bar is the
@@ -149,7 +231,7 @@ public sealed class ToolOptionsBarTests
     // their Apply and the readouts never go).
     [Theory]
     [InlineData(EditTool.Text, new[] { "blur", "spacing", "fillopacity", "opacity", "paragraph", "fill" })]
-    [InlineData(EditTool.Highlight, new[] { "eraser", "opacity" })]
+    [InlineData(EditTool.Highlight, new[] { "eraser", "opacity", "size" })]
     [InlineData(EditTool.Shape, new[] { "opacity", "size", "fill" })]
     [InlineData(EditTool.Draw, new[] { "opacity", "size" })]
     [InlineData(EditTool.Line, new[] { "opacity", "size" })]

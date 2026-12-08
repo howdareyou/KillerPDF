@@ -82,17 +82,28 @@ namespace KillerPDF.Controls
         }
 
         /// <summary>A 28 x 24 toggle with a drawn glyph: the measure types, the shape kinds and
-        /// Bold, Italic, Strikethrough and Underline. Checked shows the accent edge and fill.</summary>
+        /// Bold, Italic, Strikethrough and Underline. Checked shows the selection fill, like the
+        /// main toolbar's active tool.</summary>
         public static FrameworkElement IconToggle(UIElement glyph, bool isChecked, string name, Action click,
             object? toolTip = null)
         {
             var button = new ToggleButton { IsChecked = isChecked };
             Pressable(button, glyph, 28, name, toolTip ?? name, click);
-            button.Template = FaceTemplate(typeof(ToggleButton), checkedEdge: true);
+            button.Template = FaceTemplate(typeof(ToggleButton), checkedFace: true);
             return button;
         }
 
-        /// <summary>A 24 x 24 stepper button, such as the text size minus and plus.</summary>
+        /// <summary>Draws a toggle's shape glyph in the face's text color, so it turns with the face
+        /// when pressed or checked, as a text glyph does.</summary>
+        public static void FollowFace(System.Windows.Shapes.Shape shape) =>
+            shape.SetBinding(System.Windows.Shapes.Shape.StrokeProperty, new System.Windows.Data.Binding(nameof(Control.Foreground))
+            {
+                RelativeSource = new System.Windows.Data.RelativeSource(
+                    System.Windows.Data.RelativeSourceMode.FindAncestor, typeof(ButtonBase), 1)
+            });
+
+        /// <summary>A 24 x 24 stepper button, such as the text size minus and plus. The glyph takes
+        /// the face's text color.</summary>
         public static FrameworkElement Step(string glyph, string name, Action click)
         {
             var text = new TextBlock
@@ -101,10 +112,7 @@ namespace KillerPDF.Controls
                 VerticalAlignment = VerticalAlignment.Center
             };
             text.SetResourceReference(TextBlock.FontFamilyProperty, "UiFont");
-            text.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            var button = (Button)Pressable(new Button(), text, 24, name, name, click);
-            button.Template = FaceTemplate(typeof(Button), checkedEdge: false, outlined: true);
-            return button;
+            return Pressable(new Button(), text, 24, name, name, click);
         }
 
         /// <summary>A compact check row (Level, Eraser, Fill): a 15 x 15 box and its label, both in
@@ -169,48 +177,103 @@ namespace KillerPDF.Controls
             button.Cursor = Cursors.Hand;
             button.VerticalAlignment = VerticalAlignment.Center;
             button.ToolTip = toolTip;
-            button.Template = FaceTemplate(button.GetType(), checkedEdge: false);
+            button.Template = FaceTemplate(button.GetType(), checkedFace: false);
             AutomationProperties.SetName(button, name);
             button.Click += (_, _) => click();
             return button;
         }
 
-        // A transparent face with a hover wash; the checked mode buttons add the accent edge and fill.
-        private static ControlTemplate FaceTemplate(Type owner, bool checkedEdge, bool outlined = false)
+        // The main toolbar's button face (Shell/MainWindow.xaml ToolbarButton): no edge outside 98SE, the row hover
+        // fill with grain over it and under the glyph, and the selection fill and text while pressed.
+        // The checked mode buttons keep that selection face, as the main toolbar's active tool does.
+        // Glyphs read their color from the content's TextElement.Foreground, so text turns with the face.
+        private static ControlTemplate FaceTemplate(Type owner, bool checkedFace)
         {
+            var root = new FrameworkElementFactory(typeof(Grid));
             var face = new FrameworkElementFactory(typeof(Border)) { Name = "face" };
-            face.SetValue(Border.CornerRadiusProperty, new CornerRadius(3));
+            face.SetResourceReference(Border.CornerRadiusProperty, "ControlCornerRadius");
             face.SetValue(Border.BackgroundProperty, Brushes.Transparent);
-            face.SetValue(Border.BorderThicknessProperty, new Thickness(checkedEdge || outlined ? 1 : 0));
-            face.SetResourceReference(Border.BorderBrushProperty, "CardBorderBrush");
-            var wash = new FrameworkElementFactory(typeof(Border)) { Name = "wash" };
-            wash.SetValue(Border.CornerRadiusProperty, new CornerRadius(2));
-            wash.SetValue(UIElement.OpacityProperty, 0.0);
-            wash.SetResourceReference(Border.BackgroundProperty, "SelectionBg");
-            var content = new FrameworkElementFactory(typeof(ContentPresenter));
+            face.SetValue(Border.BorderThicknessProperty, new Thickness(0));
+            var grain = new FrameworkElementFactory(typeof(Border)) { Name = "grain" };
+            grain.SetValue(UIElement.IsHitTestVisibleProperty, false);
+            grain.SetValue(UIElement.VisibilityProperty, Visibility.Collapsed);
+            grain.SetResourceReference(Border.CornerRadiusProperty, "ControlCornerRadius");
+            grain.SetResourceReference(Border.BackgroundProperty, "GrainTileBrush");
+            grain.SetResourceReference(UIElement.OpacityProperty, "GrainOpacity");
+            var content = new FrameworkElementFactory(typeof(ContentPresenter)) { Name = "content" };
             content.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
             content.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
-            var grid = new FrameworkElementFactory(typeof(Grid));
-            grid.AppendChild(wash);
-            grid.AppendChild(content);
-            face.AppendChild(grid);
+            // The Win98 bar edge, as on the main toolbar: 0 thick on every theme but 98SE, where the
+            // hover fill is the bar's own gray, so the raised edge is what shows the hover.
+            var bevelLight = new FrameworkElementFactory(typeof(Border)) { Name = "bevelLight" };
+            bevelLight.SetValue(UIElement.IsHitTestVisibleProperty, false);
+            bevelLight.SetResourceReference(Border.BorderBrushProperty, "BevelLightBrush");
+            bevelLight.SetResourceReference(Border.BorderThicknessProperty, "ToolBevelLightThickness");
+            var bevelDark = new FrameworkElementFactory(typeof(Border)) { Name = "bevelDark" };
+            bevelDark.SetValue(UIElement.IsHitTestVisibleProperty, false);
+            bevelDark.SetResourceReference(Border.BorderBrushProperty, "BevelDarkBrush");
+            bevelDark.SetResourceReference(Border.BorderThicknessProperty, "ToolBevelDarkThickness");
+            root.AppendChild(face);
+            root.AppendChild(grain);
+            root.AppendChild(content);
+            root.AppendChild(bevelLight);
+            root.AppendChild(bevelDark);
 
-            var template = new ControlTemplate(owner) { VisualTree = face };
+            var template = new ControlTemplate(owner) { VisualTree = root };
+            // The resting text color, as a trigger rather than a local value or a style, so the pressed
+            // and checked setters below can override it and the app's implicit button styles still apply.
+            // One for each IsEnabled value, both ahead of the checked face, so a checked button on a
+            // disabled bar keeps its selection text.
+            foreach (bool isEnabled in new[] { true, false })
+            {
+                var resting = new Trigger { Property = UIElement.IsEnabledProperty, Value = isEnabled };
+                resting.Setters.Add(new Setter(Control.ForegroundProperty, new DynamicResourceExtension("TextBrush")));
+                template.Triggers.Add(resting);
+            }
             var hover = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true };
             hover.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("RowHoverBrush"), "face"));
+            hover.Setters.Add(new Setter(UIElement.VisibilityProperty, Visibility.Visible, "grain"));
+            hover.Setters.Add(new Setter(Border.BorderThicknessProperty,
+                new DynamicResourceExtension("ToolHoverBevelLightThickness"), "bevelLight"));
+            hover.Setters.Add(new Setter(Border.BorderThicknessProperty,
+                new DynamicResourceExtension("ToolHoverBevelDarkThickness"), "bevelDark"));
             template.Triggers.Add(hover);
-            if (checkedEdge)
+            // After hover so it wins while the button is held down.
+            var pressed = new Trigger { Property = ButtonBase.IsPressedProperty, Value = true };
+            AddSelectionFace(pressed);
+            AddSunkenEdge(pressed);
+            template.Triggers.Add(pressed);
+            if (checkedFace)
             {
+                // Last of the three, so a checked button keeps its face under the pointer.
                 var on = new Trigger { Property = ToggleButton.IsCheckedProperty, Value = true };
-                on.Setters.Add(new Setter(Border.BorderBrushProperty, new DynamicResourceExtension("SelectionAccent"), "face"));
-                on.Setters.Add(new Setter(Border.BorderThicknessProperty, new Thickness(1.5), "face"));
-                on.Setters.Add(new Setter(UIElement.OpacityProperty, 0.35, "wash"));
+                AddSelectionFace(on);
                 template.Triggers.Add(on);
             }
             var disabled = new Trigger { Property = UIElement.IsEnabledProperty, Value = false };
-            disabled.Setters.Add(new Setter(UIElement.OpacityProperty, 0.4, "face"));
+            disabled.Setters.Add(new Setter(UIElement.OpacityProperty, 0.4));
             template.Triggers.Add(disabled);
             return template;
+        }
+
+        // The selection face sets the button's own Foreground: a glyph inherits through the button, its
+        // logical parent, not through the presenter.
+        private static void AddSelectionFace(Trigger trigger)
+        {
+            trigger.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("SelectionBg"), "face"));
+            trigger.Setters.Add(new Setter(Control.ForegroundProperty, new DynamicResourceExtension("SelectionFg")));
+        }
+
+        // A held button sinks: the edge swaps its light and dark sides at the hover thickness.
+        // A checked button keeps the plain selection face at rest, like the main toolbar's active tool.
+        private static void AddSunkenEdge(Trigger trigger)
+        {
+            trigger.Setters.Add(new Setter(Border.BorderBrushProperty, new DynamicResourceExtension("BevelDarkBrush"), "bevelLight"));
+            trigger.Setters.Add(new Setter(Border.BorderBrushProperty, new DynamicResourceExtension("BevelLightBrush"), "bevelDark"));
+            trigger.Setters.Add(new Setter(Border.BorderThicknessProperty,
+                new DynamicResourceExtension("ToolHoverBevelLightThickness"), "bevelLight"));
+            trigger.Setters.Add(new Setter(Border.BorderThicknessProperty,
+                new DynamicResourceExtension("ToolHoverBevelDarkThickness"), "bevelDark"));
         }
 
         private static ControlTemplate CheckTemplate()

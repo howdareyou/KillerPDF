@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">Slett valgte sider</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">Flytt side opp (endre rekkefølge)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">Flytt side ned (endre rekkefølge)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">Håndverktøy: dra for å bla på siden (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">Markeringsverktøy: klikk på merknader, dra for å markere tekst, dobbeltklikk for å redigere (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">Tekstverktøy: klikk for å legge til tekst (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">Fyllbart tekstfelt: opprett, velg, flytt, endre størrelse på eller slett felt; høyreklikk for å endre fyllfarge (F)</sys:String>
@@ -182,6 +183,7 @@ Siden kan erstattes med et bilde av seg selv der de markerte områdene er sverte
     <sys:String x:Key="Str_KS_Title">Hurtigtaster</sys:String>
     <sys:String x:Key="Str_KS_FormField">Fyllbart tekstfelt</sys:String>
     <sys:String x:Key="Str_KS_NextShape">Neste formtype</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">Utheving: boks eller pensel</sys:String>
     <sys:String x:Key="Str_ToolSearch">Søk i verktøy</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Ingen samsvarende verktøy eller kommandoer</sys:String>
     <sys:String x:Key="Str_KS_File">FIL</sys:String>
@@ -464,6 +466,7 @@ Vil du skalere dem til en støttet størrelse? Sidene beholder utseende og propo
     <sys:String x:Key="Str_Lbl_Save">Lagre</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">Flat ut</sys:String>
     <sys:String x:Key="Str_Lbl_Print">Skriv ut</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">Hånd</sys:String>
     <sys:String x:Key="Str_Lbl_Select">Marker</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">Zoom ut</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">Zoom inn</sys:String>
@@ -556,6 +559,13 @@ Vil du skalere dem til en støttet størrelse? Sidene beholder utseende og propo
     <sys:String x:Key="Str_Stamp_Opacity">Ugjennomsiktighet</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">Speil på motstående sider (ytterkant)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">Stemplet {0} side(r)</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">Fjern innhold i område</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">Tekst, bilder og tegninger i dette området fjernes fra sidene, uten at noen boks blir igjen, før sidetall og vannmerke legges på.</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">Bredde (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">Høyde (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">Tømte området på {0} side(r)</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">Kunne ikke tømme området: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">Side {0} har et skannet bilde, en fargeovergang eller en illustrasjon under området som ikke kan fjernes for seg.&#10;&#10;Siden kan erstattes med et bilde av seg selv der området er tømt til hvitt. Tekst utenfor området forblir søkbar, men ingenting annet på siden kan redigeres etterpå.</sys:String>
     <sys:String x:Key="Str_TT_StampTool">Stempl sider (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">Stempl sider</sys:String>
     <sys:String x:Key="Str_Pos_BottomCenter">Nederst i midten</sys:String>
@@ -1265,6 +1275,9 @@ Vil du skalere dem til en støttet størrelse? Sidene beholder utseende og propo
     <sys:String x:Key="Str_FD_FolderTooLong">Dette navnet er for langt. Bruk maksimalt 255 tegn.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Det finnes allerede en mappe eller fil med dette navnet her.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Mappen kunne ikke opprettes:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Sorter</sys:String>
+    <sys:String x:Key="Str_FD_Location">Plassering</sys:String>
+    <sys:String x:Key="Str_FD_Files">Filer</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">Detaljvisning</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Ikonvisning</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Listevisning</sys:String>
@@ -1530,6 +1543,8 @@ Vil du skalere dem til en støttet størrelse? Sidene beholder utseende og propo
     <sys:String x:Key="Str_Bar_TT_ShapeBox">Boks: dra et rektangel</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">Ellipse: dra en oval</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">Fri form: klikk punkter, klikk på det første punktet eller dobbeltklikk for å lukke, Esc avbryter, Backspace fjerner siste punkt</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">Boks: dra over tekst for å følge linjene, eller tegn en boks hvor som helst</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">Pensel: mal på frihånd over håndskrift, skanninger og bilder</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">Fyll innsiden av formen</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">Nylige filer</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">Lagringsvalg</sys:String>
@@ -1553,8 +1568,11 @@ Vil du skalere dem til en støttet størrelse? Sidene beholder utseende og propo
     <sys:String x:Key="Str_Settings_Title">Appinnstillinger</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Oppstart</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Virkemåte</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">Personvern</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">Spør om åpne faner ved lukking</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">Advar før en side blir til et bilde</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">Glem klarerte nettsteder</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">Spør igjen før PDF-er fra {0} åpnes</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">Dette sletter alle lagrede innstillinger, nedlastede OCR-språkpakker og midlertidige filer.&#10;&#10;PDF-filene dine påvirkes ikke. Vil du fortsette?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">Innstillinger, språkpakker og midlertidige filer er tømt.&#10;&#10;Start KillerPDF på nytt for å fullføre tømmingen av filer som fortsatt er i bruk i denne økten.</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - Uventet feil</sys:String>
@@ -2693,4 +2711,37 @@ Redigering, lagring og enkelte andre funksjoner fungerer kanskje ikke som de ska
     <sys:String x:Key="Str_WhatsNew_Removed">Fjernet</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Foreldet</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Vis endringslogg etter oppdateringer</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">Tekststempler</sys:String>
+    <sys:String x:Key="Str_TStamp_None">Ingen lagrede tekststempler</sys:String>
+    <sys:String x:Key="Str_TStamp_New">Nytt stempel</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">Lister</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">Rediger stempel</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">Tekststempel</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">Skriv teksten i stempelet. Sett inn legger til dato, klokkeslett eller en av listene dine, som fylles ut når stempelet plasseres.</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">Navn</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">Tekst</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">Skrift</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">Størrelse</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">Sett inn:</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">Dato</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">Klokkeslett</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">Fet</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">Ramme</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">Forhåndsvisning</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">Stempel</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">Stempellister</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">En liste inneholder valgene for én del av et stempel, for eksempel et navn eller en kontrollkommentar. Skriv én verdi per linje og velg standardverdien.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">Listenavn</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">Standard</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">Verdier, én per linje</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">Ingen lister ennå. Legg til en med plussknappen.</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">Ny liste</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">Liste</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">Et listenavn kan ikke være tomt eller bruke { } eller :, og det kan ikke være date, page, pages, label, filename, title eller author.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">Det finnes allerede en liste som heter {0}.</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">Plasser</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">Klikk på siden for å plassere stempelet</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">Stempelet er plassert. Dra for å flytte det</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">Tekststemplene dine kunne ikke lagres.</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">De lagrede tekststemplene dine kunne ikke leses, så listen starter tom. Den uleselige filen ble beholdt som {0}.</sys:String>
 </ResourceDictionary>

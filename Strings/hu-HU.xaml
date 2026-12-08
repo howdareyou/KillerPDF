@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_DeletePages">Kijelölt oldalak törlése</sys:String>
     <sys:String x:Key="Str_TT_MovePageUp">Oldal mozgatása felfelé (átrendezés)</sys:String>
     <sys:String x:Key="Str_TT_MovePageDown">Oldal mozgatása lefelé (átrendezés)</sys:String>
+    <sys:String x:Key="Str_TT_HandTool">Kéz eszköz - húzással görgetheti az oldalt (P)</sys:String>
     <sys:String x:Key="Str_TT_SelectTool">Kijelölő eszköz - kattintson a jegyzetekre, húzással jelöljön ki szöveget, dupla kattintással szerkeszthet (V)</sys:String>
     <sys:String x:Key="Str_TT_TextTool">Szöveg eszköz - kattintson szöveg hozzáadásához (T)</sys:String>
     <sys:String x:Key="Str_TT_FormFieldTool">Kitölthető szövegmező - mezők létrehozása, kijelölése, mozgatása, átméretezése vagy törlése; jobb kattintással módosítható a kitöltés színe (F)</sys:String>
@@ -182,6 +183,7 @@ Az oldal lecserélhető a saját képére, amelyen a megjelölt területek feket
     <sys:String x:Key="Str_KS_Title">Billentyűparancsok</sys:String>
     <sys:String x:Key="Str_KS_FormField">Kitölthető szövegmező</sys:String>
     <sys:String x:Key="Str_KS_NextShape">Következő alakzattípus</sys:String>
+    <sys:String x:Key="Str_KS_HighlightKind">Kiemelés: téglalap vagy ecset</sys:String>
     <sys:String x:Key="Str_ToolSearch">Eszközök keresése</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Nincs egyező eszköz vagy parancs</sys:String>
     <sys:String x:Key="Str_KS_File">FÁJL</sys:String>
@@ -464,6 +466,7 @@ Megnyílik a Windows Beállítások - Alapértelmezett alkalmazások.</sys:Strin
     <sys:String x:Key="Str_Lbl_Save">Mentés</sys:String>
     <sys:String x:Key="Str_Lbl_Flatten">Lapítás</sys:String>
     <sys:String x:Key="Str_Lbl_Print">Nyomtatás</sys:String>
+    <sys:String x:Key="Str_Lbl_Hand">Kéz</sys:String>
     <sys:String x:Key="Str_Lbl_Select">Kijelölés</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomOut">Kicsinyítés</sys:String>
     <sys:String x:Key="Str_Lbl_ZoomIn">Nagyítás</sys:String>
@@ -556,6 +559,13 @@ Megnyílik a Windows Beállítások - Alapértelmezett alkalmazások.</sys:Strin
     <sys:String x:Key="Str_Stamp_Opacity">Átlátszatlanság</sys:String>
     <sys:String x:Key="Str_Stamp_Mirror">Tükrözés a szemközti oldalakon (külső él)</sys:String>
     <sys:String x:Key="Str_Stamp_Applied">{0} oldal bélyegezve</sys:String>
+    <sys:String x:Key="Str_Stamp_SecClear">Tartalom eltávolítása a területről</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearHint">A terület szövege, képei és rajzai lekerülnek az oldalakról, keret nélkül, még az oldalszámok és a vízjel felkerülése előtt.</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaWidth">Szélesség (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_AreaHeight">Magasság (%)</sys:String>
+    <sys:String x:Key="Str_Stamp_Cleared">A terület kiürítve {0} oldalon</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearFailed">A terület nem üríthető ki: {0}</sys:String>
+    <sys:String x:Key="Str_Stamp_ClearRasterPrompt" xml:space="preserve">A(z) {0}. oldalon a terület alatt beolvasott kép, színátmenet vagy grafika van, amely önmagában nem távolítható el.&#10;&#10;Az oldal lecserélhető a saját képére, amelyen a terület fehér. A területen kívüli szöveg kereshető marad, de az oldalon semmi más nem lesz utána szerkeszthető.</sys:String>
     <sys:String x:Key="Str_TT_StampTool">Oldalak bélyegzése (S)</sys:String>
     <sys:String x:Key="Str_Ctx_StampPages">Oldalak bélyegzése</sys:String>
     <sys:String x:Key="Str_Pos_BottomCenter">Alul középen</sys:String>
@@ -1263,6 +1273,9 @@ Megnyílik a Windows Beállítások - Alapértelmezett alkalmazások.</sys:Strin
     <sys:String x:Key="Str_FD_FolderTooLong">Ez a név túl hosszú. Legfeljebb 255 karaktert használjon.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Itt már van ilyen nevű mappa vagy fájl.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">A mappát nem sikerült létrehozni:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Rendezés</sys:String>
+    <sys:String x:Key="Str_FD_Location">Hely</sys:String>
+    <sys:String x:Key="Str_FD_Files">Fájlok</sys:String>
     <sys:String x:Key="Str_TT_ViewDetails">Részletes nézet</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Ikonnézet</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Listanézet</sys:String>
@@ -1518,6 +1531,8 @@ Megnyílik a Windows Beállítások - Alapértelmezett alkalmazások.</sys:Strin
     <sys:String x:Key="Str_Bar_TT_ShapeBox">Téglalap - húzással rajzolhat</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeEllipse">Ellipszis - húzással rajzolhat oválist</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFreeform">Szabad forma - kattintással pontokat helyez el; az első pontra kattintva vagy dupla kattintással zárja, Esc megszakítja, Backspace törli az utolsó pontot</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBox">Téglalap - szövegen húzva a sorait jelöli ki, máshol téglalapot rajzol</sys:String>
+    <sys:String x:Key="Str_Bar_TT_HighlightBrush">Ecset - szabadkézzel fessen kézírásra, beolvasott lapokra és képekre</sys:String>
     <sys:String x:Key="Str_Bar_TT_ShapeFill">Kitölti az alakzat belsejét</sys:String>
     <sys:String x:Key="Str_TT_RecentFiles">Legutóbbi fájlok</sys:String>
     <sys:String x:Key="Str_TT_SaveOptions">Mentési lehetőségek</sys:String>
@@ -1541,8 +1556,11 @@ Megnyílik a Windows Beállítások - Alapértelmezett alkalmazások.</sys:Strin
     <sys:String x:Key="Str_Settings_Title">Alkalmazásbeállítások</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Indítás</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Működés</sys:String>
+    <sys:String x:Key="Str_Settings_Privacy">Adatvédelem</sys:String>
     <sys:String x:Key="Str_Settings_AskOpenTabs">Bezáráskor kérdezzen rá a megnyitott lapokra</sys:String>
     <sys:String x:Key="Str_Settings_RasterWarn">Figyelmeztessen, mielőtt egy oldal képpé alakul</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSites">Megbízható webhelyek elfelejtése</sys:String>
+    <sys:String x:Key="Str_Settings_ForgetSitesHint">Újra kérdezzen, mielőtt PDF-et nyit meg innen: {0}</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">Ez törli az összes mentett beállítást, a letöltött OCR-nyelvi csomagokat és az ideiglenes fájlokat.&#10;&#10;A PDF-fájljaidat nem érinti. Folytatod?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">A beállítások, a nyelvi csomagok és az ideiglenes fájlok törölve lettek.&#10;&#10;Indítsd újra a KillerPDF-et a munkamenetben még használt fájlok törlésének befejezéséhez.</sys:String>
     <sys:String x:Key="Str_Crash_Title">KillerPDF - Váratlan hiba</sys:String>
@@ -2680,4 +2698,37 @@ A szerkesztés, a mentés és néhány más funkció esetleg nem működik megfe
     <sys:String x:Key="Str_WhatsNew_Removed">Eltávolítva</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Elavult</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Változások mutatása frissítés után</sys:String>
+    <sys:String x:Key="Str_TStamp_Section">Szövegbélyegzők</sys:String>
+    <sys:String x:Key="Str_TStamp_None">Nincsenek mentett szövegbélyegzők</sys:String>
+    <sys:String x:Key="Str_TStamp_New">Új bélyegző</sys:String>
+    <sys:String x:Key="Str_TStamp_Lists">Listák</sys:String>
+    <sys:String x:Key="Str_TStamp_Edit">Bélyegző szerkesztése</sys:String>
+    <sys:String x:Key="Str_TStamp_EditorTitle">Szövegbélyegző</sys:String>
+    <sys:String x:Key="Str_TStamp_Hint">Írja be a bélyegző szövegét. A Beszúrás hozzáadja a dátumot, az időt vagy valamelyik listáját, amelyek a bélyegző elhelyezésekor töltődnek ki.</sys:String>
+    <sys:String x:Key="Str_TStamp_Name">Név</sys:String>
+    <sys:String x:Key="Str_TStamp_Text">Szöveg</sys:String>
+    <sys:String x:Key="Str_TStamp_Font">Betűtípus</sys:String>
+    <sys:String x:Key="Str_TStamp_Size">Méret</sys:String>
+    <sys:String x:Key="Str_TStamp_Insert">Beszúrás:</sys:String>
+    <sys:String x:Key="Str_TStamp_InsDate">Dátum</sys:String>
+    <sys:String x:Key="Str_TStamp_InsTime">Idő</sys:String>
+    <sys:String x:Key="Str_TStamp_Bold">Félkövér</sys:String>
+    <sys:String x:Key="Str_TStamp_Frame">Keret</sys:String>
+    <sys:String x:Key="Str_TStamp_Preview">Előnézet</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultName">Bélyegző</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsTitle">Bélyegzőlisták</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsHint">A lista a bélyegző egy részének választható értékeit tartalmazza, például egy nevet vagy egy ellenőrzési megjegyzést. Soronként egy értéket írjon be, és válassza ki az alapértelmezettet.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListName">Lista neve</sys:String>
+    <sys:String x:Key="Str_TStamp_Default">Alapértelmezett</sys:String>
+    <sys:String x:Key="Str_TStamp_Values">Értékek, soronként egy</sys:String>
+    <sys:String x:Key="Str_TStamp_ListsEmpty">Még nincs lista. Adjon hozzá egyet a plusz gombbal.</sys:String>
+    <sys:String x:Key="Str_TStamp_NewList">Új lista</sys:String>
+    <sys:String x:Key="Str_TStamp_DefaultList">Lista</sys:String>
+    <sys:String x:Key="Str_TStamp_BadListName">A lista neve nem lehet üres, nem tartalmazhat { } vagy : jelet, és nem lehet date, page, pages, label, filename, title vagy author.</sys:String>
+    <sys:String x:Key="Str_TStamp_ListNameTaken">Már van {0} nevű lista.</sys:String>
+    <sys:String x:Key="Str_TStamp_Place">Elhelyezés</sys:String>
+    <sys:String x:Key="Str_St_PlaceTextStamp">Kattintson az oldalra a bélyegző elhelyezéséhez</sys:String>
+    <sys:String x:Key="Str_St_TextStampPlaced">Bélyegző elhelyezve. Húzással áthelyezheti</sys:String>
+    <sys:String x:Key="Str_Err_TextStampSave">A szövegbélyegzőket nem sikerült menteni.</sys:String>
+    <sys:String x:Key="Str_Warn_TextStampsDamaged">A mentett szövegbélyegzőket nem sikerült beolvasni, ezért a lista üresen indul. Az olvashatatlan fájlt {0} néven megőriztük.</sys:String>
 </ResourceDictionary>
